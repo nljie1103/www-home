@@ -1,0 +1,616 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <!-- 【修改课程名称】：修改 <title> 里的文字 -->
+    <title>Scratch零基础启蒙课 - 课程详情</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    <style>
+        /* ============================================================
+           配色与字体变量（和简历主页保持一致）
+           【一键换色】：修改 --color-primary 即可
+        */
+        :root {
+            --color-primary: #165DFF;
+            --color-primary-light: rgba(22, 93, 255, 0.06);
+            --color-accent: #FF7D00;
+            --color-white: #FFFFFF;
+            --color-light-gray: #F5F7FA;
+            --color-mid-gray: #86909C;
+            --color-dark-gray: #1D2129;
+            --color-border: #E5E6EB;
+            --font-cn: 'Source Han Sans SC', 'Microsoft YaHei', 'PingFang SC', sans-serif;
+            --font-en: 'Inter', 'Helvetica Neue', Arial, sans-serif;
+            --max-width: 960px;
+            --card-radius: 8px;
+            --transition-speed: 0.3s;
+        }
+
+        *, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
+        html { scroll-behavior: smooth; }
+        body {
+            font-family: var(--font-cn);
+            color: var(--color-dark-gray);
+            background: var(--color-light-gray);
+            line-height: 1.6;
+            -webkit-font-smoothing: antialiased;
+        }
+        img { max-width: 100%; height: auto; display: block; }
+        a { text-decoration: none; color: inherit; transition: color var(--transition-speed); }
+        ul, ol { list-style: none; }
+
+        /* 内容容器 */
+        .container {
+            width: 100%;
+            max-width: var(--max-width);
+            margin: 0 auto;
+            padding: 0 24px;
+        }
+
+        /* ============================================================
+           顶部导航条（返回按钮 + 课程名）
+        */
+        .top-bar {
+            background: var(--color-white);
+            border-bottom: 1px solid var(--color-border);
+            padding: 16px 0;
+            position: sticky;
+            top: 0;
+            z-index: 100;
+        }
+
+        .top-bar .container {
+            display: flex;
+            align-items: center;
+            gap: 16px;
+        }
+
+        /* 返回按钮
+           【修改返回链接】：如果你的简历文件不叫 resume-v2.html，改 href 即可
+        */
+        .back-btn {
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            font-size: 14px;
+            font-weight: 600;
+            color: var(--color-primary);
+            padding: 8px 16px;
+            border-radius: 20px;
+            background: var(--color-primary-light);
+            transition: all var(--transition-speed);
+            white-space: nowrap;
+            min-height: 40px;
+        }
+        .back-btn:hover { background: var(--color-primary); color: var(--color-white); }
+
+        .top-bar-title {
+            font-size: 16px;
+            font-weight: 600;
+            color: var(--color-dark-gray);
+            overflow: hidden;
+            text-overflow: ellipsis;
+            white-space: nowrap;
+        }
+
+        /* ============================================================
+           主内容区 —— 白色卡片
+        */
+        .main-card {
+            background: var(--color-white);
+            border-radius: 12px;
+            margin: 32px auto;
+            padding: 40px;
+            box-shadow: 0 2px 12px rgba(0, 0, 0, 0.04);
+        }
+
+        /* ----------------------------------------------------------
+           课程头部信息
+           【修改】：修改下方HTML中的课程名、标签、简介
+        */
+        .course-header {
+            margin-bottom: 36px;
+            padding-bottom: 32px;
+            border-bottom: 1px solid var(--color-border);
+        }
+
+        /* 课程标签组（适合年龄、课时数等） */
+        .course-tags {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 8px;
+            margin-bottom: 16px;
+        }
+
+        .course-tag {
+            display: inline-flex;
+            align-items: center;
+            gap: 4px;
+            padding: 4px 12px;
+            border-radius: 14px;
+            font-size: 12px;
+            font-weight: 600;
+        }
+
+        /* 蓝色标签 */
+        .course-tag.blue {
+            background: var(--color-primary-light);
+            color: var(--color-primary);
+        }
+
+        /* 橙色标签 */
+        .course-tag.orange {
+            background: rgba(255, 125, 0, 0.08);
+            color: var(--color-accent);
+        }
+
+        /* 课程大标题
+           【修改课程名称】：修改下方HTML
+        */
+        .course-title {
+            font-size: 28px;
+            font-weight: 800;
+            color: var(--color-dark-gray);
+            line-height: 1.3;
+            margin-bottom: 12px;
+        }
+
+        /* 课程一句话简介 */
+        .course-brief {
+            font-size: 16px;
+            color: var(--color-mid-gray);
+            line-height: 1.7;
+        }
+
+        /* ----------------------------------------------------------
+           课程封面图
+           【替换封面图】：修改 <img> 的 src
+        */
+        .course-cover {
+            width: 100%;
+            border-radius: var(--card-radius);
+            margin-bottom: 36px;
+            object-fit: cover;
+            max-height: 420px;
+        }
+
+        /* ----------------------------------------------------------
+           通用板块标题（课程亮点、课程大纲等）
+        */
+        .block-title {
+            font-size: 20px;
+            font-weight: 700;
+            color: var(--color-dark-gray);
+            margin-bottom: 20px;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .block-title i {
+            color: var(--color-primary);
+            font-size: 20px;
+        }
+
+        /* ----------------------------------------------------------
+           课程亮点（图标 + 文字列表）
+           【修改亮点】：修改每个 .highlight-item 里的文字
+           【增删亮点】：按相同格式增加/删除 .highlight-item
+        */
+        .highlights {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 16px;
+            margin-bottom: 36px;
+        }
+
+        .highlight-item {
+            display: flex;
+            align-items: flex-start;
+            gap: 12px;
+            padding: 16px;
+            background: var(--color-light-gray);
+            border-radius: var(--card-radius);
+        }
+
+        .highlight-icon {
+            width: 36px;
+            height: 36px;
+            border-radius: 8px;
+            background: var(--color-primary-light);
+            color: var(--color-primary);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            flex-shrink: 0;
+            font-size: 16px;
+        }
+
+        .highlight-text {
+            font-size: 14px;
+            color: var(--color-dark-gray);
+            line-height: 1.6;
+        }
+
+        .highlight-text strong {
+            display: block;
+            margin-bottom: 2px;
+            font-size: 15px;
+        }
+
+        /* ----------------------------------------------------------
+           课程大纲（带序号的课时列表）
+           【修改大纲】：修改每个 .outline-item 里的课时标题和描述
+           【增删课时】：按相同格式增加/删除 .outline-item
+        */
+        .outline {
+            margin-bottom: 36px;
+        }
+
+        .outline-item {
+            display: flex;
+            align-items: flex-start;
+            gap: 16px;
+            padding: 18px 0;
+            border-bottom: 1px solid var(--color-border);
+        }
+
+        .outline-item:last-child {
+            border-bottom: none;
+        }
+
+        /* 课时序号圆圈 */
+        .outline-num {
+            width: 32px;
+            height: 32px;
+            border-radius: 50%;
+            background: var(--color-primary);
+            color: var(--color-white);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 14px;
+            font-weight: 700;
+            flex-shrink: 0;
+            font-family: var(--font-en);
+        }
+
+        .outline-title {
+            font-size: 16px;
+            font-weight: 600;
+            color: var(--color-dark-gray);
+            margin-bottom: 4px;
+        }
+
+        .outline-desc {
+            font-size: 14px;
+            color: var(--color-mid-gray);
+            line-height: 1.5;
+        }
+
+        /* ----------------------------------------------------------
+           学员作品/案例展示（图片网格）
+           【替换图片】：修改每个 <img> 的 src
+           【增删图片】：按相同格式增加/删除 .gallery-item
+        */
+        .gallery {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 12px;
+            margin-bottom: 36px;
+        }
+
+        .gallery-item {
+            border-radius: var(--card-radius);
+            overflow: hidden;
+            aspect-ratio: 4 / 3;
+            border: 1px solid var(--color-border);
+        }
+
+        .gallery-item img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: transform var(--transition-speed);
+        }
+
+        .gallery-item:hover img {
+            transform: scale(1.05);
+        }
+
+        /* ----------------------------------------------------------
+           教学理念/补充说明
+        */
+        .note-box {
+            background: var(--color-primary-light);
+            border-left: 4px solid var(--color-primary);
+            border-radius: 0 var(--card-radius) var(--card-radius) 0;
+            padding: 20px 24px;
+            margin-bottom: 36px;
+        }
+
+        .note-box p {
+            font-size: 15px;
+            color: var(--color-dark-gray);
+            line-height: 1.7;
+        }
+
+        /* ----------------------------------------------------------
+           底部联系/返回按钮
+        */
+        .bottom-actions {
+            display: flex;
+            justify-content: center;
+            gap: 16px;
+            padding-top: 32px;
+            border-top: 1px solid var(--color-border);
+            flex-wrap: wrap;
+        }
+
+        .btn {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            padding: 12px 28px;
+            border-radius: var(--card-radius);
+            font-size: 15px;
+            font-weight: 600;
+            transition: all var(--transition-speed);
+            min-height: 48px;
+        }
+
+        .btn-primary {
+            background: var(--color-primary);
+            color: var(--color-white);
+            border: 2px solid var(--color-primary);
+        }
+        .btn-primary:hover { background: #0E4FD9; border-color: #0E4FD9; }
+
+        .btn-outline {
+            background: transparent;
+            color: var(--color-primary);
+            border: 2px solid var(--color-primary);
+        }
+        .btn-outline:hover { background: var(--color-primary); color: var(--color-white); }
+
+        /* ============================================================
+           页脚
+        */
+        .footer {
+            text-align: center;
+            padding: 24px 0;
+            font-size: 13px;
+            color: var(--color-mid-gray);
+        }
+
+        /* ============================================================
+           📱 响应式 - 手机端
+        */
+        @media (max-width: 768px) {
+            .main-card { padding: 24px 16px; margin: 20px 16px; }
+            .course-title { font-size: 22px; }
+            .highlights { grid-template-columns: 1fr; }
+            .gallery { grid-template-columns: repeat(2, 1fr); }
+            .bottom-actions { flex-direction: column; align-items: stretch; }
+            .btn { justify-content: center; }
+        }
+
+        @media (max-width: 480px) {
+            .gallery { grid-template-columns: 1fr; }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- ============================================================
+         顶部导航条
+         【修改返回链接】：如果简历文件名改了，修改 href
+    -->
+    <div class="top-bar">
+        <div class="container">
+            <!-- 返回简历主页 -->
+            <a href="resume-v2.html#works" class="back-btn">
+                <i class="fas fa-arrow-left"></i> 返回简历
+            </a>
+            <!-- 【修改】：改成当前课程名称 -->
+            <span class="top-bar-title">Scratch零基础启蒙课 · 课程详情</span>
+        </div>
+    </div>
+
+
+    <!-- ============================================================
+         主内容卡片
+    -->
+    <div class="container">
+        <div class="main-card">
+
+            <!-- ===== 课程头部信息 =====
+                 【修改】：修改课程名称、标签、简介
+            -->
+            <div class="course-header">
+                <!-- 标签：适合年龄、课时数等 —— 【修改文字即可】 -->
+                <div class="course-tags">
+                    <span class="course-tag blue"><i class="fas fa-child"></i> 适合 3-6岁</span>
+                    <span class="course-tag blue"><i class="fas fa-clock"></i> 8节课</span>
+                    <span class="course-tag orange"><i class="fas fa-puzzle-piece"></i> Scratch图形化编程</span>
+                </div>
+
+                <!-- 【修改课程名称】 -->
+                <h1 class="course-title">Scratch零基础启蒙课</h1>
+
+                <!-- 【修改课程简介】 -->
+                <p class="course-brief">
+                    面向3-6岁零基础幼儿的Scratch Jr/Scratch图形化编程入门课程，配套完整教案、课件、课堂互动游戏，通过动画与小游戏案例，用"拖积木"的方式引导幼儿理解顺序、循环、事件等编程基础概念。
+                </p>
+            </div>
+
+            <!-- ===== 课程封面图 =====
+                 【替换封面图】：修改 src 为你的课程封面/课件截图
+            -->
+            <img class="course-cover"
+                 src="https://picsum.photos/960/420?random=100"
+                 alt="课程封面">
+
+            <!-- ===== 课程亮点 =====
+                 【修改亮点】：修改每个 .highlight-item 里的标题和描述
+                 【增删亮点】：复制/删除 .highlight-item 即可
+            -->
+            <h2 class="block-title"><i class="fas fa-star"></i> 课程亮点</h2>
+            <div class="highlights">
+                <!-- 亮点1 —— 【修改】 -->
+                <div class="highlight-item">
+                    <div class="highlight-icon"><i class="fas fa-gamepad"></i></div>
+                    <div class="highlight-text">
+                        <strong>游戏化教学设计</strong>
+                        每节课以趣味小游戏为主线，让孩子在"玩"中自然掌握编程概念，不枯燥不说教。
+                    </div>
+                </div>
+                <!-- 亮点2 —— 【修改】 -->
+                <div class="highlight-item">
+                    <div class="highlight-icon"><i class="fas fa-book-open"></i></div>
+                    <div class="highlight-text">
+                        <strong>配套完整教案课件</strong>
+                        每节课均有详细教案、PPT课件、课堂互动环节设计，可直接用于课堂教学。
+                    </div>
+                </div>
+                <!-- 亮点3 —— 【修改】 -->
+                <div class="highlight-item">
+                    <div class="highlight-icon"><i class="fas fa-layer-group"></i></div>
+                    <div class="highlight-text">
+                        <strong>阶梯式难度进阶</strong>
+                        从认识界面到独立创作，8节课由浅入深，每节课都有明确的教学目标和学习成果。
+                    </div>
+                </div>
+                <!-- 亮点4 —— 【修改】 -->
+                <div class="highlight-item">
+                    <div class="highlight-icon"><i class="fas fa-brain"></i></div>
+                    <div class="highlight-text">
+                        <strong>贴合幼儿认知特点</strong>
+                        基于学前教育专业知识，用具象化的比喻和大量视觉化操作，适配3-6岁注意力和理解力。
+                    </div>
+                </div>
+            </div>
+
+            <!-- ===== 课程大纲 =====
+                 【修改大纲】：修改每个 .outline-item 的课时标题和描述
+                 【增删课时】：复制/删除 .outline-item 即可，记得改序号
+            -->
+            <h2 class="block-title"><i class="fas fa-list-ol"></i> 课程大纲</h2>
+            <div class="outline">
+                <!-- 第1课 —— 【修改】 -->
+                <div class="outline-item">
+                    <div class="outline-num">1</div>
+                    <div>
+                        <div class="outline-title">认识Scratch：我的编程小世界</div>
+                        <div class="outline-desc">认识Scratch界面、角色、舞台，完成第一个"让小猫走路"的案例，建立编程初认知。</div>
+                    </div>
+                </div>
+                <!-- 第2课 —— 【修改】 -->
+                <div class="outline-item">
+                    <div class="outline-num">2</div>
+                    <div>
+                        <div class="outline-title">动起来！角色的移动与方向</div>
+                        <div class="outline-desc">学习移动、转向、滑行积木，制作"小鱼游泳"动画，理解坐标与方向的基础概念。</div>
+                    </div>
+                </div>
+                <!-- 第3课 —— 【修改】 -->
+                <div class="outline-item">
+                    <div class="outline-num">3</div>
+                    <div>
+                        <div class="outline-title">变变变！角色的外观魔法</div>
+                        <div class="outline-desc">学习切换造型、改变大小、添加特效，制作"魔法变身"动画，理解造型与外观控制。</div>
+                    </div>
+                </div>
+                <!-- 第4课 —— 【修改】 -->
+                <div class="outline-item">
+                    <div class="outline-num">4</div>
+                    <div>
+                        <div class="outline-title">会说话的小猫：声音与对话</div>
+                        <div class="outline-desc">学习说话、播放声音积木，制作"自我介绍"互动动画，理解事件触发的概念。</div>
+                    </div>
+                </div>
+                <!-- 第5课 —— 【修改】 -->
+                <div class="outline-item">
+                    <div class="outline-num">5</div>
+                    <div>
+                        <div class="outline-title">重复的力量：循环积木入门</div>
+                        <div class="outline-desc">学习"重复执行"积木，制作"旋转风车"和"弹跳球"，直观理解循环的概念。</div>
+                    </div>
+                </div>
+                <!-- 第6课 —— 【修改】 -->
+                <div class="outline-item">
+                    <div class="outline-num">6</div>
+                    <div>
+                        <div class="outline-title">如果...那么：条件判断初探</div>
+                        <div class="outline-desc">学习"如果...那么"积木，制作"碰到边缘反弹"和"躲避障碍"小游戏。</div>
+                    </div>
+                </div>
+                <!-- 第7课 —— 【修改】 -->
+                <div class="outline-item">
+                    <div class="outline-num">7</div>
+                    <div>
+                        <div class="outline-title">我的第一个小游戏：接苹果</div>
+                        <div class="outline-desc">综合运用移动、循环、条件判断，独立完成"接苹果"小游戏，体验完整的项目创作流程。</div>
+                    </div>
+                </div>
+                <!-- 第8课 —— 【修改】 -->
+                <div class="outline-item">
+                    <div class="outline-num">8</div>
+                    <div>
+                        <div class="outline-title">毕业创作：我的编程作品展</div>
+                        <div class="outline-desc">自主选题创作一个Scratch作品（动画/游戏/故事），课堂展示并互相点评，颁发结课证书。</div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- ===== 学员作品/案例截图 =====
+                 【替换图片】：修改每个 <img> 的 src 为课件截图或学员作品截图
+                 【增删图片】：复制/删除 .gallery-item 即可
+            -->
+            <h2 class="block-title"><i class="fas fa-images"></i> 课件/案例截图</h2>
+            <div class="gallery">
+                <!-- 图片1 —— 【修改 src】 -->
+                <div class="gallery-item">
+                    <img src="https://picsum.photos/400/300?random=101" alt="课件截图1">
+                </div>
+                <!-- 图片2 —— 【修改 src】 -->
+                <div class="gallery-item">
+                    <img src="https://picsum.photos/400/300?random=102" alt="课件截图2">
+                </div>
+                <!-- 图片3 —— 【修改 src】 -->
+                <div class="gallery-item">
+                    <img src="https://picsum.photos/400/300?random=103" alt="学员作品截图">
+                </div>
+            </div>
+
+            <!-- ===== 教学理念补充说明 =====
+                 【修改】：修改下方文字
+            -->
+            <div class="note-box">
+                <p>
+                    <strong>💡 教学理念：</strong>本课程基于学前教育专业的儿童认知发展理论设计，拒绝机械记忆式教学。每节课都以"生活场景导入 → 趣味案例演示 → 动手操作实践 → 成果展示分享"四步法展开，让孩子在探索中自然习得编程思维，真正做到"玩中学、学中玩"。
+                </p>
+            </div>
+
+            <!-- ===== 底部按钮 ===== -->
+            <div class="bottom-actions">
+                <!-- 返回简历 -->
+                <a href="resume-v2.html#works" class="btn btn-outline">
+                    <i class="fas fa-arrow-left"></i> 返回简历主页
+                </a>
+                <!-- 联系我 -->
+                <a href="resume-v2.html#contact" class="btn btn-primary">
+                    <i class="fas fa-phone"></i> 联系我了解更多
+                </a>
+            </div>
+        </div>
+    </div>
+
+    <!-- 页脚 -->
+    <div class="footer">
+        <p>&copy; 2024 你的姓名 · 少儿编程老师</p>
+    </div>
+
+</body>
+</html>

@@ -488,6 +488,7 @@
             display: flex;
             gap: 60px;
             align-items: flex-start;
+            overflow: hidden;                 /* 防止子元素溢出 */
         }
 
         /* 关于我 - 左侧：标题 + 照片，占30%宽度 */
@@ -578,6 +579,7 @@
             overflow-x: auto;
             padding-bottom: 12px;
             scrollbar-width: thin;            /* Firefox 细滚动条 */
+            max-width: 100%;                  /* 防止撑破父容器 */
         }
 
         /* Webkit浏览器（Chrome/Edge/Safari）细滚动条 */
@@ -924,6 +926,38 @@
         }
 
         /* ----------------------------------------------------------
+           反馈轮播容器
+           固定高度 + overflow:hidden，内部 track 自动向上滚动
+           鼠标悬停时暂停滚动，方便阅读
+        */
+        .feedback-carousel {
+            height: 420px;                    /* 可视区域高度，根据需要调整 */
+            overflow: hidden;
+            position: relative;
+            mask-image: linear-gradient(to bottom, transparent 0%, #000 8%, #000 92%, transparent 100%);
+            -webkit-mask-image: linear-gradient(to bottom, transparent 0%, #000 8%, #000 92%, transparent 100%);
+        }
+
+        /* 轮播轨道：包含所有反馈卡片，通过 CSS animation 向上滚动 */
+        .feedback-track {
+            display: flex;
+            flex-direction: column;
+            gap: 16px;
+            animation: feedbackScroll 30s linear infinite;
+        }
+
+        /* 鼠标悬停时暂停动画 */
+        .feedback-carousel:hover .feedback-track {
+            animation-play-state: paused;
+        }
+
+        /* 滚动关键帧 —— translateY 值由 JS 动态计算注入 */
+        @keyframes feedbackScroll {
+            0%   { transform: translateY(0); }
+            100% { transform: translateY(-50%); }
+        }
+
+        /* ----------------------------------------------------------
            反馈卡片
            【修改反馈】：修改 class="feedback-card" 里的头像、内容、署名
         */
@@ -931,9 +965,9 @@
             background: var(--color-white);
             border-radius: var(--card-radius);
             padding: 20px 24px;
-            margin-bottom: 16px;
             border: 1px solid var(--color-border);
             position: relative;
+            flex-shrink: 0;
         }
 
         /* 引号图标 */
@@ -1196,7 +1230,14 @@
                 flex-direction: column;
                 gap: 32px;
             }
-            .about-left { text-align: center; }
+            .about-left {
+                text-align: center;
+                width: 100%;
+            }
+            .about-right {
+                width: 100%;
+                overflow: hidden;
+            }
             .about-photo { margin: 24px auto 0; }
 
             /* 能力矩阵改为2列 */
@@ -1286,6 +1327,9 @@
             .stat-number { font-size: 28px; }
 
             .contact-title { font-size: 26px; }
+
+            /* 关于我：证书区域适配 */
+            .cert-item { width: 150px; height: 110px; }
         }
 
         /* ============================================================
@@ -1441,7 +1485,7 @@
                     <div class="about-text">
                         <!-- 第一段：教育背景核心背书 -->
                         <p>
-                            我毕业于<strong>学前教育专业</strong>，系统学习了儿童心理学、教育心理学、3-12岁儿童认知发展规律、课程设计与课堂管控等核心课程。扎实的教育学功底让我真正懂孩子——了解不同年龄段儿童的注意力特点、学习偏好和认知节奏，能精准把控少儿编程课堂的教学节奏与互动设计。
+                            我毕业于<strong style="color:#E53535;">徐州幼儿师范高等专科学校</strong><strong>学前教育专业</strong>，系统学习了儿童心理学、教育心理学、3-12岁儿童认知发展规律、课程设计与课堂管控等核心课程。扎实的教育学功底让我真正懂孩子——了解不同年龄段儿童的注意力特点、学习偏好和认知节奏，能精准把控少儿编程课堂的教学节奏与互动设计。
                         </p>
                         <!-- 第二段：少儿编程核心能力 -->
                         <p>
@@ -1637,8 +1681,8 @@
                             <h3 class="work-card-title">Scratch零基础启蒙课</h3>
                             <span class="work-card-age">适合 3-6岁</span>
                             <p class="work-card-desc">8节体系课，配套完整教案、课件、课堂互动游戏，通过动画与小游戏案例引导幼儿理解顺序、循环等编程基础概念。</p>
-                            <!-- 【修改链接】：href改为课程/教案详情链接 -->
-                            <a href="#" class="work-card-link" target="_blank" rel="noopener noreferrer">
+                            <!-- 【修改链接】：href改为课程/教案详情页链接，当前指向通用模板 -->
+                            <a href="course-detail-template.html" class="work-card-link" target="_blank" rel="noopener noreferrer">
                                 查看教案详情 <i class="fas fa-arrow-right"></i>
                             </a>
                         </div>
@@ -1653,7 +1697,7 @@
                             <h3 class="work-card-title">Scratch进阶创作课</h3>
                             <span class="work-card-age">适合 6-8岁</span>
                             <p class="work-card-desc">10节体系课，涵盖故事创作、游戏开发、科学模拟三大主题，配套学员作品案例，培养孩子创意表达能力。</p>
-                            <a href="#" class="work-card-link" target="_blank" rel="noopener noreferrer">
+                            <a href="course-detail-template.html" class="work-card-link" target="_blank" rel="noopener noreferrer">
                                 查看教案详情 <i class="fas fa-arrow-right"></i>
                             </a>
                         </div>
@@ -1668,7 +1712,7 @@
                             <h3 class="work-card-title">Scratch竞赛冲刺课</h3>
                             <span class="work-card-age">适合 8-10岁</span>
                             <p class="work-card-desc">蓝桥杯/全国青少年创意编程大赛专项辅导，配套历年真题解析、备赛训练方案，助力学员冲刺获奖。</p>
-                            <a href="#" class="work-card-link" target="_blank" rel="noopener noreferrer">
+                            <a href="course-detail-template.html" class="work-card-link" target="_blank" rel="noopener noreferrer">
                                 查看教案详情 <i class="fas fa-arrow-right"></i>
                             </a>
                         </div>
@@ -1688,7 +1732,7 @@
                             <h3 class="work-card-title">Python趣味启蒙课</h3>
                             <span class="work-card-age">适合 8-10岁</span>
                             <p class="work-card-desc">6节体系课，用口算生成器、故事编辑器、猜谜小游戏等趣味案例，帮助孩子零基础入门Python代码编程。</p>
-                            <a href="#" class="work-card-link" target="_blank" rel="noopener noreferrer">
+                            <a href="course-detail-template.html" class="work-card-link" target="_blank" rel="noopener noreferrer">
                                 查看教案详情 <i class="fas fa-arrow-right"></i>
                             </a>
                         </div>
@@ -1703,7 +1747,7 @@
                             <h3 class="work-card-title">Python进阶应用课</h3>
                             <span class="work-card-age">适合 10-12岁</span>
                             <p class="work-card-desc">8节体系课，涵盖海龟绘图、数据分析入门、简单爬虫等进阶内容，配套完整教案与实操案例。</p>
-                            <a href="#" class="work-card-link" target="_blank" rel="noopener noreferrer">
+                            <a href="course-detail-template.html" class="work-card-link" target="_blank" rel="noopener noreferrer">
                                 查看教案详情 <i class="fas fa-arrow-right"></i>
                             </a>
                         </div>
@@ -1718,7 +1762,7 @@
                             <h3 class="work-card-title">Python等级考试冲刺课</h3>
                             <span class="work-card-age">适合 10-14岁</span>
                             <p class="work-card-desc">电子学会Python编程等级考试1-4级专项辅导，配套真题库、考点解析、模考训练，高效备考。</p>
-                            <a href="#" class="work-card-link" target="_blank" rel="noopener noreferrer">
+                            <a href="course-detail-template.html" class="work-card-link" target="_blank" rel="noopener noreferrer">
                                 查看教案详情 <i class="fas fa-arrow-right"></i>
                             </a>
                         </div>
@@ -1738,7 +1782,7 @@
                             <h3 class="work-card-title">C++零基础启蒙课</h3>
                             <span class="work-card-age">适合 12-14岁</span>
                             <p class="work-card-desc">8节体系课，用趣味案例讲清C++基础语法、变量、循环、判断，帮孩子完成从图形化到代码的平稳过渡。</p>
-                            <a href="#" class="work-card-link" target="_blank" rel="noopener noreferrer">
+                            <a href="course-detail-template.html" class="work-card-link" target="_blank" rel="noopener noreferrer">
                                 查看教案详情 <i class="fas fa-arrow-right"></i>
                             </a>
                         </div>
@@ -1753,7 +1797,7 @@
                             <h3 class="work-card-title">信奥入门算法课</h3>
                             <span class="work-card-age">适合 14-16岁</span>
                             <p class="work-card-desc">10节体系课，涵盖顺序、分支、循环结构与基础数组，适配CSP-J入门级竞赛考点，系统备赛方案。</p>
-                            <a href="#" class="work-card-link" target="_blank" rel="noopener noreferrer">
+                            <a href="course-detail-template.html" class="work-card-link" target="_blank" rel="noopener noreferrer">
                                 查看教案详情 <i class="fas fa-arrow-right"></i>
                             </a>
                         </div>
@@ -1773,7 +1817,7 @@
                             <h3 class="work-card-title">Scratch课堂积分管理系统</h3>
                             <span class="work-card-age">教学辅助工具</span>
                             <p class="work-card-desc">自主开发的Web端课堂管理工具，适配少儿编程课堂场景，支持加减分、排行榜、学情报告生成。</p>
-                            <a href="#" class="work-card-link" target="_blank" rel="noopener noreferrer">
+                            <a href="course-detail-template.html" class="work-card-link" target="_blank" rel="noopener noreferrer">
                                 查看详情 <i class="fas fa-arrow-right"></i>
                             </a>
                         </div>
@@ -1788,7 +1832,7 @@
                             <h3 class="work-card-title">Python少儿编程案例在线演示工具</h3>
                             <span class="work-card-age">教学辅助工具</span>
                             <p class="work-card-desc">自主开发的在线代码演示平台，孩子可直接在浏览器运行Python代码、查看运行效果，降低环境搭建门槛。</p>
-                            <a href="#" class="work-card-link" target="_blank" rel="noopener noreferrer">
+                            <a href="course-detail-template.html" class="work-card-link" target="_blank" rel="noopener noreferrer">
                                 查看详情 <i class="fas fa-arrow-right"></i>
                             </a>
                         </div>
@@ -1846,68 +1890,131 @@
                     </div>
                 </div>
 
-                <!-- ===== 右侧：家长/学员反馈 ===== -->
+                <!-- ===== 右侧：家长/学员反馈（自动轮播） ===== -->
                 <div class="results-right">
                     <h3><i class="fas fa-comment-dots"></i> 家长/学员反馈</h3>
 
-                    <!-- 反馈1 —— 【修改】：头像src、内容、署名 -->
-                    <div class="feedback-card">
-                        <div class="feedback-quote">"</div>
-                        <p class="feedback-text">孩子以前上编程课总坐不住，换了这位老师之后，每次上课都特别积极，回家还主动打开Scratch做小游戏，变化太大了！</p>
-                        <div class="feedback-author">
-                            <!-- 【替换头像】：修改 src -->
-                            <img class="feedback-avatar" src="https://picsum.photos/40/40?random=50" alt="家长头像">
-                            <div>
-                                <div class="feedback-name">小明妈妈</div>
-                                <div class="feedback-label">孩子6岁 · Scratch启蒙班</div>
-                            </div>
-                        </div>
-                    </div>
+                    <!-- 轮播容器：固定高度，内部卡片自动向上滚动 -->
+                    <!-- 鼠标悬停时暂停，方便阅读 -->
+                    <div class="feedback-carousel" id="feedbackCarousel">
+                        <!-- 轮播轨道：JS会自动复制一份卡片到后面实现无缝循环 -->
+                        <div class="feedback-track" id="feedbackTrack">
 
-                    <!-- 反馈2 —— 【修改】 -->
-                    <div class="feedback-card">
-                        <div class="feedback-quote">"</div>
-                        <p class="feedback-text">老师讲Python讲得特别有趣，用猜数字游戏教我学循环，一下就懂了。现在我已经能自己写小程序了，同学都很羡慕！</p>
-                        <div class="feedback-author">
-                            <img class="feedback-avatar" src="https://picsum.photos/40/40?random=51" alt="学员头像">
-                            <div>
-                                <div class="feedback-name">小雨同学</div>
-                                <div class="feedback-label">11岁 · Python进阶班</div>
-                            </div>
-                        </div>
-                    </div>
+                            <!-- ====================================================
+                                 【增删反馈卡片的方法】：
+                                 ① 复制下方任意一个 "反馈N" 的整块代码
+                                 ② 粘贴到最后一个反馈卡片后面
+                                 ③ 修改：头像src、评论文字、署名、标签
+                                 ④ 删除反馈：直接删除对应整块代码
+                                 ⑤ JS会自动处理循环，无需改任何代码
+                            ==================================================== -->
 
-                    <!-- 反馈3 —— 【修改】 -->
-                    <div class="feedback-card">
-                        <div class="feedback-quote">"</div>
-                        <p class="feedback-text">孩子在老师辅导下拿了蓝桥杯省赛二等奖，非常感谢！老师不仅编程教得好，而且特别有耐心，孩子很喜欢。</p>
-                        <div class="feedback-author">
-                            <img class="feedback-avatar" src="https://picsum.photos/40/40?random=52" alt="家长头像">
-                            <div>
-                                <div class="feedback-name">小杰爸爸</div>
-                                <div class="feedback-label">孩子9岁 · Scratch竞赛班</div>
+                            <!-- 反馈1 —— 【修改】：头像src、内容、署名 -->
+                            <div class="feedback-card">
+                                <div class="feedback-quote">"</div>
+                                <p class="feedback-text">孩子以前上编程课总坐不住，换了这位老师之后，每次上课都特别积极，回家还主动打开Scratch做小游戏，变化太大了！</p>
+                                <div class="feedback-author">
+                                    <img class="feedback-avatar" src="https://picsum.photos/40/40?random=50" alt="家长头像">
+                                    <div>
+                                        <div class="feedback-name">小明妈妈</div>
+                                        <div class="feedback-label">孩子6岁 · Scratch启蒙班</div>
+                                    </div>
+                                </div>
                             </div>
-                        </div>
-                    </div>
+
+                            <!-- 反馈2 —— 【修改】 -->
+                            <div class="feedback-card">
+                                <div class="feedback-quote">"</div>
+                                <p class="feedback-text">老师讲Python讲得特别有趣，用猜数字游戏教我学循环，一下就懂了。现在我已经能自己写小程序了，同学都很羡慕！</p>
+                                <div class="feedback-author">
+                                    <img class="feedback-avatar" src="https://picsum.photos/40/40?random=51" alt="学员头像">
+                                    <div>
+                                        <div class="feedback-name">小雨同学</div>
+                                        <div class="feedback-label">11岁 · Python进阶班</div>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <!-- 反馈3 —— 【修改】 -->
+                            <div class="feedback-card">
+                                <div class="feedback-quote">"</div>
+                                <p class="feedback-text">孩子在老师辅导下拿了蓝桥杯省赛二等奖，非常感谢！老师不仅编程教得好，而且特别有耐心，孩子很喜欢。</p>
+                                <div class="feedback-author">
+                                    <img class="feedback-avatar" src="https://picsum.photos/40/40?random=52" alt="家长头像">
+                                    <div>
+                                        <div class="feedback-name">小杰爸爸</div>
+                                        <div class="feedback-label">孩子9岁 · Scratch竞赛班</div>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <!-- 反馈4 —— 【修改】 -->
+                            <div class="feedback-card">
+                                <div class="feedback-quote">"</div>
+                                <p class="feedback-text">报名之前还担心4岁太小学不了编程，结果老师用动画和游戏的方式教Scratch，孩子每次下课都不愿意走，说还想继续玩！</p>
+                                <div class="feedback-author">
+                                    <img class="feedback-avatar" src="https://picsum.photos/40/40?random=53" alt="家长头像">
+                                    <div>
+                                        <div class="feedback-name">朵朵妈妈</div>
+                                        <div class="feedback-label">孩子4岁 · Scratch启蒙班</div>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <!-- 反馈5 —— 【修改】 -->
+                            <div class="feedback-card">
+                                <div class="feedback-quote">"</div>
+                                <p class="feedback-text">老师会根据每个孩子的进度调整教学节奏，我家孩子基础比较弱，老师专门帮他补了逻辑基础，现在C++入门也跟上了，非常负责！</p>
+                                <div class="feedback-author">
+                                    <img class="feedback-avatar" src="https://picsum.photos/40/40?random=54" alt="家长头像">
+                                    <div>
+                                        <div class="feedback-name">浩然妈妈</div>
+                                        <div class="feedback-label">孩子13岁 · C++入门班</div>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <!-- 反馈6 —— 【修改】 -->
+                            <div class="feedback-card">
+                                <div class="feedback-quote">"</div>
+                                <p class="feedback-text">Python等级考试一次就过了！老师给的备考计划特别清晰，考前还做了两次模拟，孩子信心十足地进了考场。强烈推荐！</p>
+                                <div class="feedback-author">
+                                    <img class="feedback-avatar" src="https://picsum.photos/40/40?random=55" alt="家长头像">
+                                    <div>
+                                        <div class="feedback-name">小琳妈妈</div>
+                                        <div class="feedback-label">孩子10岁 · Python考级冲刺班</div>
+                                    </div>
+                                </div>
+                            </div>
+
+                        </div><!-- /.feedback-track -->
+                    </div><!-- /.feedback-carousel -->
                 </div>
             </div>
 
-            <!-- 底部核心成果数据 —— 【修改】：修改数字和文字 -->
-            <div class="results-stats">
+            <!-- 底部核心成果数据（滚动到此处时数字自动从0增长到目标值）
+                 【修改数据】：修改 data-target 的值即可修改目标数字
+                 【修改后缀】：修改 data-suffix 的值即可修改数字后面的符号（+、%等）
+            -->
+            <div class="results-stats" id="resultsStats">
+                <!-- 【修改】：data-target="1000" 改成你的真实授课时长 -->
                 <div class="stat-item">
-                    <div class="stat-number font-en">1000<span>+</span></div>
+                    <div class="stat-number font-en" data-target="1000" data-suffix="+">0<span>+</span></div>
                     <div class="stat-label">累计授课时长（小时）</div>
                 </div>
+                <!-- 【修改】：data-target="200" 改成你的真实辅导学员数 -->
                 <div class="stat-item">
-                    <div class="stat-number font-en">200<span>+</span></div>
+                    <div class="stat-number font-en" data-target="200" data-suffix="+">0<span>+</span></div>
                     <div class="stat-label">辅导学员（人）</div>
                 </div>
+                <!-- 【修改】：data-target="30" 改成你的真实获奖人次 -->
                 <div class="stat-item">
-                    <div class="stat-number font-en">30<span>+</span></div>
+                    <div class="stat-number font-en" data-target="30" data-suffix="+">0<span>+</span></div>
                     <div class="stat-label">学员竞赛获奖（人次）</div>
                 </div>
+                <!-- 【修改】：data-target="95" 改成你的真实满意度数值 -->
                 <div class="stat-item">
-                    <div class="stat-number font-en">95<span>%</span></div>
+                    <div class="stat-number font-en" data-target="95" data-suffix="%">0<span>%</span></div>
                     <div class="stat-label">家长满意度</div>
                 </div>
             </div>
@@ -2143,6 +2250,84 @@
 
             window.addEventListener('scroll', highlightNav);
             highlightNav();
+        })();
+
+
+        /* ============================================================
+           6. 反馈轮播初始化 —— 复制一份卡片实现无缝循环
+           ============================================================
+        */
+        (function () {
+            var track = document.getElementById('feedbackTrack');
+            if (!track) return;
+            // 把所有原始卡片复制一份追加到后面，实现无缝衔接
+            var cards = track.innerHTML;
+            track.innerHTML = cards + cards;
+        })();
+
+
+        /* ============================================================
+           7. 成果数据数字滚动动画
+           ============================================================
+           当用户滚动到「教学成果」底部的数据区域时，
+           数字从 0 自动增长到 data-target 设定的目标值，
+           动画仅触发一次，时长约1.5秒
+        */
+        (function () {
+            var statsSection = document.getElementById('resultsStats');
+            if (!statsSection) return;
+
+            var animated = false; // 确保动画只执行一次
+
+            // 数字滚动核心函数
+            function animateNumber(el, target, suffix, duration) {
+                var start = 0;
+                var startTime = null;
+
+                function step(timestamp) {
+                    if (!startTime) startTime = timestamp;
+                    var progress = Math.min((timestamp - startTime) / duration, 1);
+                    // easeOutQuart 缓动函数：开始快，结尾减速，更自然
+                    var ease = 1 - Math.pow(1 - progress, 4);
+                    var current = Math.floor(ease * target);
+                    el.innerHTML = current + '<span>' + suffix + '</span>';
+                    if (progress < 1) {
+                        requestAnimationFrame(step);
+                    } else {
+                        el.innerHTML = target + '<span>' + suffix + '</span>';
+                    }
+                }
+
+                requestAnimationFrame(step);
+            }
+
+            // 触发所有数字的滚动动画
+            function startCountUp() {
+                if (animated) return;
+                animated = true;
+                var numbers = statsSection.querySelectorAll('.stat-number');
+                for (var i = 0; i < numbers.length; i++) {
+                    var target = parseInt(numbers[i].getAttribute('data-target'), 10);
+                    var suffix = numbers[i].getAttribute('data-suffix') || '';
+                    animateNumber(numbers[i], target, suffix, 1500);
+                }
+            }
+
+            // 使用 IntersectionObserver 检测元素进入视口
+            if ('IntersectionObserver' in window) {
+                var observer = new IntersectionObserver(function (entries) {
+                    for (var i = 0; i < entries.length; i++) {
+                        if (entries[i].isIntersecting) {
+                            startCountUp();
+                            observer.disconnect(); // 触发后停止观察
+                        }
+                    }
+                }, { threshold: 0.3 }); // 元素30%可见时触发
+                observer.observe(statsSection);
+            } else {
+                // 兼容不支持 IntersectionObserver 的旧浏览器：直接显示最终数字
+                startCountUp();
+            }
         })();
     </script>
 </body>
