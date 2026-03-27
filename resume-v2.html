@@ -1,0 +1,2149 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <!-- 【修改网页标题】：修改下方 <title> 标签里的文字，会显示在浏览器标签页上 -->
+    <title>XXX | 少儿编程老师 - 个人简历</title>
+    <!-- ==================== 外部资源引入 ==================== -->
+    <!-- Font Awesome 图标库CDN，用于页面中的小图标，这是唯一的外部依赖 -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+
+    <!-- ============================================================
+         🎨 CSS 样式区域（所有样式都写在这里）
+         ============================================================
+    -->
+    <style>
+        /* ============================================================
+           🎨 全局CSS变量（配色系统 + 字体 + 布局常量）
+           ============================================================
+           【一键换色方法】：直接修改下方颜色值即可全站换色
+           例如：把 --color-primary 的值 #165DFF 改为 #6C63FF 就能换成紫色主题
+        */
+        :root {
+            /* ---------- 配色系统 ---------- */
+            /* 主色 - 深海蓝：体现教学专业与严谨 */
+            --color-primary: #165DFF;
+            /* 主色浅色版本：用于背景 */
+            --color-primary-light: rgba(22, 93, 255, 0.06);
+            /* 辅助色 - 暖橙：体现教育亲和力与少儿活力 */
+            --color-accent: #FF7D00;
+            /* 中性色系列 */
+            --color-white: #FFFFFF;         /* 纯白 - 主背景 */
+            --color-light-gray: #F5F7FA;    /* 浅灰 - 次级背景 */
+            --color-mid-gray: #86909C;      /* 中灰 - 辅助文字/次要信息 */
+            --color-dark-gray: #1D2129;     /* 深灰 - 主文字色 */
+            --color-black: #000000;         /* 纯黑 - 极少使用 */
+            --color-border: #E5E6EB;        /* 边框色 */
+
+            /* ---------- 字体设置 ---------- */
+            /* 【修改字体】：修改下方 font-family 的值 */
+            /* 中文字体优先级：思源黑体 > 微软雅黑 > 苹方 > 系统默认 */
+            --font-cn: 'Source Han Sans SC', 'Microsoft YaHei', 'PingFang SC', sans-serif;
+            /* 英文/数字字体优先级：Inter > Helvetica > Arial > 系统默认 */
+            --font-en: 'Inter', 'Helvetica Neue', Arial, sans-serif;
+
+            /* ---------- 布局常量 ---------- */
+            --max-width: 1200px;            /* PC端内容区最大宽度 */
+            --section-gap: 80px;            /* 板块之间的间距 */
+            --card-radius: 8px;             /* 所有卡片统一圆角 */
+            --transition-speed: 0.3s;       /* 所有动效统一时长，不超过0.3s */
+            --nav-height: 70px;             /* 导航栏固定高度 */
+        }
+
+        /* ============================================================
+           🔄 全局重置样式
+           ============================================================
+           清除不同浏览器的默认样式差异，保证所有浏览器表现一致
+        */
+        *,
+        *::before,
+        *::after {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        /* 开启平滑滚动，点击锚点链接时页面平滑滚动到目标位置 */
+        html {
+            scroll-behavior: smooth;
+            /* 滚动时预留导航栏高度，避免内容被导航栏遮挡 */
+            scroll-padding-top: var(--nav-height);
+        }
+
+        body {
+            font-family: var(--font-cn);
+            color: var(--color-dark-gray);
+            background-color: var(--color-white);
+            line-height: 1.6;               /* 正文行高1.6倍，阅读舒适 */
+            overflow-x: hidden;              /* 防止水平方向出现滚动条 */
+            -webkit-font-smoothing: antialiased;  /* 字体抗锯齿，更清晰 */
+        }
+
+        /* 英文和数字使用 Inter 字体 */
+        .font-en {
+            font-family: var(--font-en);
+        }
+
+        /* 图片默认样式：最大宽度不超过容器，高度自适应 */
+        img {
+            max-width: 100%;
+            height: auto;
+            display: block;
+        }
+
+        /* 链接默认样式：去掉下划线，颜色继承父元素 */
+        a {
+            text-decoration: none;
+            color: inherit;
+            transition: color var(--transition-speed);
+        }
+
+        /* 去掉列表的默认圆点 */
+        ul, ol {
+            list-style: none;
+        }
+
+        /* 按钮默认样式重置 */
+        button {
+            font-family: inherit;
+            cursor: pointer;
+        }
+
+        /* ============================================================
+           📦 通用容器
+           ============================================================
+           所有板块的内容都放在 .container 容器里
+           作用：限制最大宽度1200px，水平居中，左右安全边距24px
+        */
+        .container {
+            width: 100%;
+            max-width: var(--max-width);
+            margin: 0 auto;
+            padding: 0 24px;
+        }
+
+        /* ============================================================
+           板块统一间距 —— 每个板块上下间距80px
+        */
+        .section {
+            padding: var(--section-gap) 0;
+        }
+
+        /* ============================================================
+           板块大标题统一样式（居中、加装饰线）
+        */
+        .section-title {
+            text-align: center;
+            font-size: 32px;
+            font-weight: 700;
+            color: var(--color-dark-gray);
+            margin-bottom: 12px;
+            position: relative;
+        }
+
+        /* 板块标题下方的蓝色装饰线 */
+        .section-title::after {
+            content: '';
+            display: block;
+            width: 48px;
+            height: 4px;
+            background: var(--color-primary);
+            border-radius: 2px;
+            margin: 12px auto 0;
+        }
+
+        /* 板块副标题/说明文字 */
+        .section-subtitle {
+            text-align: center;
+            color: var(--color-mid-gray);
+            font-size: 16px;
+            margin-bottom: 48px;
+        }
+
+
+        /* ============================================================
+           🧭 模块1：全局导航栏
+           ============================================================
+           固定在页面最顶部，滚动时添加白色半透明背景和阴影
+        */
+        .navbar {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: var(--nav-height);
+            z-index: 1000;                   /* 确保导航栏在最上层 */
+            transition: background var(--transition-speed), box-shadow var(--transition-speed);
+            background: transparent;          /* 初始透明背景 */
+        }
+
+        /* 滚动后的导航栏样式 —— 由JavaScript自动添加 scrolled 类 */
+        .navbar.scrolled {
+            background: rgba(255, 255, 255, 0.95);
+            box-shadow: 0 2px 16px rgba(0, 0, 0, 0.08);
+            backdrop-filter: blur(8px);       /* 背景模糊效果 */
+        }
+
+        .navbar .container {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            height: 100%;
+        }
+
+        /* ----------------------------------------------------------
+           导航栏左侧 Logo
+           ----------------------------------------------------------
+           【修改Logo文字】：找到HTML中 class="nav-logo" 的 <a> 标签，
+           修改里面的文字即可。"XXX"改成你的名字。
+        */
+        .nav-logo {
+            font-size: 20px;
+            font-weight: 700;
+            color: var(--color-dark-gray);
+            white-space: nowrap;              /* 不换行 */
+        }
+
+        /* Logo中的名字部分用主色高亮 */
+        .nav-logo span {
+            color: var(--color-primary);
+        }
+
+        /* ----------------------------------------------------------
+           导航栏右侧菜单
+           ----------------------------------------------------------
+           【增删导航项】：找到HTML中 class="nav-menu" 的 <ul>，
+           按 <li><a href="#锚点id">菜单名</a></li> 格式增删即可
+        */
+        .nav-menu {
+            display: flex;
+            align-items: center;
+            gap: 28px;                        /* 导航项之间的间距 */
+        }
+
+        .nav-menu a {
+            font-size: 15px;
+            color: var(--color-dark-gray);
+            font-weight: 500;
+            position: relative;
+            padding: 4px 0;
+            white-space: nowrap;
+        }
+
+        /* 导航链接底部的hover下划线动效 */
+        .nav-menu a::after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            width: 0;
+            height: 2px;
+            background: var(--color-primary);
+            transition: width var(--transition-speed);
+        }
+
+        /* 悬停或激活时显示下划线 */
+        .nav-menu a:hover::after,
+        .nav-menu a.active::after {
+            width: 100%;
+        }
+
+        .nav-menu a:hover {
+            color: var(--color-primary);
+        }
+
+        /* ----------------------------------------------------------
+           汉堡菜单按钮（仅移动端显示，PC端隐藏）
+           点击后三条横线变成 X 号
+        */
+        .hamburger {
+            display: none;                    /* PC端隐藏 */
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            width: 48px;                      /* 触控区域不小于48px */
+            height: 48px;
+            cursor: pointer;
+            background: none;
+            border: none;
+            gap: 6px;
+            z-index: 1001;
+        }
+
+        /* 汉堡按钮的三条横线 */
+        .hamburger span {
+            display: block;
+            width: 24px;
+            height: 2px;
+            background: var(--color-dark-gray);
+            border-radius: 2px;
+            transition: transform var(--transition-speed), opacity var(--transition-speed);
+        }
+
+        /* 激活状态：第一条线旋转45度 */
+        .hamburger.active span:nth-child(1) {
+            transform: translateY(8px) rotate(45deg);
+        }
+
+        /* 激活状态：中间线消失 */
+        .hamburger.active span:nth-child(2) {
+            opacity: 0;
+        }
+
+        /* 激活状态：第三条线旋转-45度，和第一条形成X */
+        .hamburger.active span:nth-child(3) {
+            transform: translateY(-8px) rotate(-45deg);
+        }
+
+
+        /* ============================================================
+           🏠 模块2：首屏Hero区
+           ============================================================
+           占满整个浏览器屏幕高度，PC端左右6:4分栏
+        */
+        .hero {
+            min-height: 100vh;                /* 最小高度等于浏览器可视区域 */
+            display: flex;
+            align-items: center;
+            padding-top: var(--nav-height);   /* 顶部留出导航栏高度 */
+            background: linear-gradient(135deg, var(--color-white) 0%, var(--color-light-gray) 100%);
+        }
+
+        .hero .container {
+            display: flex;
+            align-items: center;
+            gap: 48px;
+        }
+
+        /* Hero左侧文字内容 —— 占60%宽度 */
+        .hero-content {
+            flex: 6;
+            min-width: 0;
+        }
+
+        /* Hero右侧照片 —— 占40%宽度 */
+        .hero-image {
+            flex: 4;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+        }
+
+        /* ----------------------------------------------------------
+           【修改辅助定位文字】：找到HTML中 class="hero-subtitle" 修改文字
+        */
+        .hero-subtitle {
+            font-size: 14px;
+            color: var(--color-mid-gray);
+            letter-spacing: 2px;
+            margin-bottom: 12px;
+            font-weight: 500;
+        }
+
+        /* ----------------------------------------------------------
+           【修改你的姓名】：找到HTML中 class="hero-name" 修改文字
+        */
+        .hero-name {
+            font-size: 48px;
+            font-weight: 800;
+            color: var(--color-dark-gray);
+            line-height: 1.2;
+            margin-bottom: 8px;
+        }
+
+        /* ----------------------------------------------------------
+           【修改求职意向】：找到HTML中 class="hero-position" 修改文字
+        */
+        .hero-position {
+            font-size: 20px;
+            color: var(--color-mid-gray);
+            margin-bottom: 16px;
+            font-weight: 500;
+        }
+
+        /* ----------------------------------------------------------
+           【修改核心Slogan】：找到HTML中 class="hero-slogan" 修改文字
+        */
+        .hero-slogan {
+            font-size: 18px;
+            color: var(--color-primary);
+            font-weight: 600;
+            margin-bottom: 24px;
+            line-height: 1.6;
+        }
+
+        /* ----------------------------------------------------------
+           4个核心优势标签
+           【修改标签】：找到HTML中 class="hero-tags" 区域修改文字
+        */
+        .hero-tags {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 10px;
+            margin-bottom: 32px;
+        }
+
+        .hero-tag {
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            padding: 8px 14px;
+            background: var(--color-white);
+            border: 1px solid var(--color-border);
+            border-radius: 20px;
+            font-size: 13px;
+            color: var(--color-dark-gray);
+            font-weight: 500;
+            line-height: 1.4;
+        }
+
+        .hero-tag i {
+            color: var(--color-primary);
+            flex-shrink: 0;
+        }
+
+        /* ----------------------------------------------------------
+           行动按钮区域
+        */
+        .hero-buttons {
+            display: flex;
+            gap: 16px;
+            flex-wrap: wrap;
+        }
+
+        /* 主按钮样式 —— 主色填充 */
+        .btn-primary {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            padding: 14px 32px;
+            background: var(--color-primary);
+            color: var(--color-white);
+            border-radius: var(--card-radius);
+            font-size: 16px;
+            font-weight: 600;
+            border: 2px solid var(--color-primary);
+            cursor: pointer;
+            transition: all var(--transition-speed);
+            min-height: 48px;                /* 触控区域不小于48px */
+        }
+
+        .btn-primary:hover {
+            background: #0E4FD9;
+            border-color: #0E4FD9;
+        }
+
+        /* 次按钮样式 —— 描边/边框样式
+           【修改PDF下载链接】：找到HTML中 class="btn-secondary" 的 <a>，
+           修改 href 属性为你的PDF简历下载链接
+        */
+        .btn-secondary {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            padding: 14px 32px;
+            background: transparent;
+            color: var(--color-primary);
+            border-radius: var(--card-radius);
+            font-size: 16px;
+            font-weight: 600;
+            border: 2px solid var(--color-primary);
+            cursor: pointer;
+            transition: all var(--transition-speed);
+            min-height: 48px;
+        }
+
+        .btn-secondary:hover {
+            background: var(--color-primary);
+            color: var(--color-white);
+        }
+
+        /* ----------------------------------------------------------
+           右侧个人职业形象照
+           【替换照片】：找到HTML中 class="hero-photo" 的 <img>，
+           修改 src 属性为你的照片链接
+           建议：竖版正装照，450×600像素
+        */
+        .hero-photo {
+            width: 100%;
+            max-width: 380px;
+            border-radius: 16px;
+            box-shadow: 0 20px 60px rgba(22, 93, 255, 0.12);
+            object-fit: cover;                /* 裁剪填充，不变形 */
+            aspect-ratio: 3 / 4;              /* 保持3:4竖版比例 */
+        }
+
+
+        /* ============================================================
+           👤 模块3：关于我
+           ============================================================
+           PC端左右3:7分栏，把学前教育背景变成核心竞争力
+        */
+        .about {
+            background: var(--color-white);
+        }
+
+        .about-wrapper {
+            display: flex;
+            gap: 60px;
+            align-items: flex-start;
+        }
+
+        /* 关于我 - 左侧：标题 + 照片，占30%宽度 */
+        .about-left {
+            flex: 3;
+            min-width: 0;
+        }
+
+        .about-title {
+            font-size: 32px;
+            font-weight: 700;
+            color: var(--color-dark-gray);
+            margin-bottom: 8px;
+            display: inline-block;
+        }
+
+        /* 标题下方蓝色装饰线 */
+        .about-title::after {
+            content: '';
+            display: block;
+            width: 100%;
+            height: 4px;
+            background: var(--color-primary);
+            border-radius: 2px;
+            margin-top: 8px;
+        }
+
+        /* 关于我 - 左侧照片
+           【替换照片】：修改HTML中 class="about-photo" 的 <img> src
+        */
+        .about-photo {
+            width: 100%;
+            max-width: 280px;
+            border-radius: 12px;
+            margin-top: 24px;
+            object-fit: cover;
+            aspect-ratio: 3 / 4;
+        }
+
+        /* 关于我 - 右侧：个人介绍 + 证书，占70%宽度 */
+        .about-right {
+            flex: 7;
+            min-width: 0;
+        }
+
+        /* ----------------------------------------------------------
+           三段个人介绍文字
+           【修改介绍】：找到HTML中 class="about-text" 区域，修改 <p> 文字
+        */
+        .about-text p {
+            font-size: 16px;
+            color: var(--color-dark-gray);
+            line-height: 1.8;
+            margin-bottom: 20px;
+        }
+
+        /* 介绍中的重点加粗文字用主色高亮 */
+        .about-text p strong {
+            color: var(--color-primary);
+        }
+
+        /* ----------------------------------------------------------
+           证书展示区（横向可滚动）
+           【替换证书图片】：修改 class="cert-item" 里 <img> 的 src
+        */
+        .cert-section {
+            margin-top: 36px;
+        }
+
+        .cert-label {
+            font-size: 16px;
+            font-weight: 600;
+            color: var(--color-dark-gray);
+            margin-bottom: 16px;
+            display: flex;
+            align-items: center;
+            gap: 6px;
+        }
+
+        .cert-label i {
+            color: var(--color-accent);
+        }
+
+        /* 证书横向滚动列表 */
+        .cert-list {
+            display: flex;
+            gap: 16px;
+            overflow-x: auto;
+            padding-bottom: 12px;
+            scrollbar-width: thin;            /* Firefox 细滚动条 */
+        }
+
+        /* Webkit浏览器（Chrome/Edge/Safari）细滚动条 */
+        .cert-list::-webkit-scrollbar {
+            height: 4px;
+        }
+        .cert-list::-webkit-scrollbar-thumb {
+            background: #C9CDD4;
+            border-radius: 2px;
+        }
+
+        /* 单个证书项 */
+        .cert-item {
+            flex-shrink: 0;
+            width: 180px;
+            height: 130px;
+            border-radius: var(--card-radius);
+            overflow: hidden;
+            border: 1px solid var(--color-border);
+            cursor: pointer;
+            transition: transform var(--transition-speed), box-shadow var(--transition-speed);
+        }
+
+        .cert-item:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 4px 16px rgba(0, 0, 0, 0.08);
+        }
+
+        .cert-item img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+
+        /* 证书放大查看 - 全屏遮罩层 */
+        .lightbox {
+            display: none;
+            position: fixed;
+            inset: 0;
+            background: rgba(0, 0, 0, 0.8);
+            z-index: 2000;
+            justify-content: center;
+            align-items: center;
+            cursor: pointer;
+        }
+
+        .lightbox.active {
+            display: flex;
+        }
+
+        .lightbox img {
+            max-width: 90%;
+            max-height: 90%;
+            border-radius: 8px;
+        }
+
+
+        /* ============================================================
+           💪 模块4：核心教学能力矩阵
+           ============================================================
+           PC端3列栅格布局，8个能力卡片
+        */
+        .skills {
+            background: var(--color-light-gray);
+        }
+
+        /* 3列栅格布局 */
+        .skills-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 20px;
+        }
+
+        /* ----------------------------------------------------------
+           能力卡片
+           【修改能力项】：修改 class="skill-card" 里的图标、标题、描述
+           【增删能力项】：按相同HTML结构增加/删除 class="skill-card" 的 <div>
+        */
+        .skill-card {
+            background: var(--color-white);
+            border-radius: var(--card-radius);
+            padding: 24px;
+            display: flex;
+            align-items: flex-start;
+            gap: 16px;
+            transition: transform var(--transition-speed), box-shadow var(--transition-speed);
+            border: 1px solid var(--color-border);
+        }
+
+        /* 卡片hover微动效：上浮4px + 阴影加深 */
+        .skill-card:hover {
+            transform: translateY(-4px);
+            box-shadow: 0 8px 24px rgba(0, 0, 0, 0.06);
+        }
+
+        /* 能力卡片左侧图标 */
+        .skill-card-icon {
+            width: 44px;
+            height: 44px;
+            border-radius: 10px;
+            background: var(--color-primary-light);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            flex-shrink: 0;
+            color: var(--color-primary);
+            font-size: 18px;
+        }
+
+        /* 标记为辅助加分项的卡片用橙色图标 */
+        .skill-card-icon.accent {
+            background: rgba(255, 125, 0, 0.08);
+            color: var(--color-accent);
+        }
+
+        .skill-card-title {
+            font-size: 15px;
+            font-weight: 600;
+            color: var(--color-dark-gray);
+            margin-bottom: 6px;
+        }
+
+        .skill-card-desc {
+            font-size: 13px;
+            color: var(--color-mid-gray);
+            line-height: 1.5;
+        }
+
+        /* 辅助标签（如"加分项"标记） */
+        .skill-badge {
+            display: inline-block;
+            font-size: 11px;
+            padding: 2px 8px;
+            border-radius: 10px;
+            background: rgba(255, 125, 0, 0.1);
+            color: var(--color-accent);
+            font-weight: 600;
+            margin-left: 6px;
+            vertical-align: middle;
+        }
+
+
+        /* ============================================================
+           🎨 模块5：课程体系&教学作品
+           ============================================================
+           4个标签页切换，PC端2列卡片布局
+        */
+        .works {
+            background: var(--color-white);
+        }
+
+        /* 标签页切换按钮组 */
+        .works-tabs {
+            display: flex;
+            justify-content: center;
+            gap: 12px;
+            margin-bottom: 40px;
+            flex-wrap: wrap;
+        }
+
+        .works-tab {
+            padding: 10px 22px;
+            border-radius: 24px;
+            font-size: 14px;
+            font-weight: 600;
+            cursor: pointer;
+            border: 2px solid var(--color-border);
+            background: var(--color-white);
+            color: var(--color-mid-gray);
+            transition: all var(--transition-speed);
+            min-height: 48px;
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            white-space: nowrap;
+        }
+
+        /* 标签按钮激活/悬停状态 */
+        .works-tab.active,
+        .works-tab:hover {
+            border-color: var(--color-primary);
+            color: var(--color-primary);
+            background: var(--color-primary-light);
+        }
+
+        /* 标签页内容面板 —— 默认隐藏 */
+        .works-panel {
+            display: none;
+        }
+
+        .works-panel.active {
+            display: block;
+        }
+
+        /* PC端2列卡片网格 */
+        .works-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 28px;
+        }
+
+        /* ----------------------------------------------------------
+           课程/作品卡片
+           【修改内容】：修改 class="work-card" 里的封面、标题、年龄、描述、链接
+           【增删卡片】：按相同HTML结构增加/删除 class="work-card" 的 <div>
+        */
+        .work-card {
+            background: var(--color-white);
+            border-radius: var(--card-radius);
+            overflow: hidden;
+            border: 1px solid var(--color-border);
+            transition: transform var(--transition-speed), box-shadow var(--transition-speed);
+        }
+
+        .work-card:hover {
+            transform: translateY(-4px);
+            box-shadow: 0 8px 24px rgba(0, 0, 0, 0.08);
+        }
+
+        /* 课程封面图
+           【替换封面图】：修改 <img> 的 src 属性
+        */
+        .work-card-cover {
+            width: 100%;
+            height: 200px;
+            object-fit: cover;
+        }
+
+        .work-card-body {
+            padding: 20px 24px;
+        }
+
+        .work-card-title {
+            font-size: 17px;
+            font-weight: 600;
+            color: var(--color-dark-gray);
+            margin-bottom: 6px;
+        }
+
+        /* 适合年龄标签 */
+        .work-card-age {
+            display: inline-block;
+            font-size: 12px;
+            padding: 3px 10px;
+            border-radius: 12px;
+            background: var(--color-primary-light);
+            color: var(--color-primary);
+            font-weight: 600;
+            margin-bottom: 10px;
+        }
+
+        .work-card-desc {
+            font-size: 14px;
+            color: var(--color-mid-gray);
+            line-height: 1.6;
+            margin-bottom: 16px;
+        }
+
+        /* "查看详情"链接 */
+        .work-card-link {
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            font-size: 14px;
+            font-weight: 600;
+            color: var(--color-primary);
+            transition: gap var(--transition-speed);
+        }
+
+        .work-card-link:hover {
+            gap: 10px;
+        }
+
+
+        /* ============================================================
+           🏆 模块6：教学成果&学员反馈
+           ============================================================
+        */
+        .results {
+            background: var(--color-light-gray);
+        }
+
+        .results-wrapper {
+            display: flex;
+            gap: 48px;
+            align-items: flex-start;
+        }
+
+        /* 左侧：学员成果展示，占50% */
+        .results-left {
+            flex: 1;
+            min-width: 0;
+        }
+
+        .results-left h3,
+        .results-right h3 {
+            font-size: 20px;
+            font-weight: 700;
+            color: var(--color-dark-gray);
+            margin-bottom: 20px;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .results-left h3 i,
+        .results-right h3 i {
+            color: var(--color-primary);
+        }
+
+        /* 学员成果3列网格
+           【替换图片】：修改 class="result-item" 里 <img> 的 src
+        */
+        .results-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 12px;
+        }
+
+        .result-item {
+            border-radius: var(--card-radius);
+            overflow: hidden;
+            border: 1px solid var(--color-border);
+            cursor: pointer;
+            transition: transform var(--transition-speed), box-shadow var(--transition-speed);
+            aspect-ratio: 4 / 3;
+        }
+
+        .result-item:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.08);
+        }
+
+        .result-item img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+
+        /* 右侧：家长/学员反馈卡片，占50% */
+        .results-right {
+            flex: 1;
+            min-width: 0;
+        }
+
+        /* ----------------------------------------------------------
+           反馈卡片
+           【修改反馈】：修改 class="feedback-card" 里的头像、内容、署名
+        */
+        .feedback-card {
+            background: var(--color-white);
+            border-radius: var(--card-radius);
+            padding: 20px 24px;
+            margin-bottom: 16px;
+            border: 1px solid var(--color-border);
+            position: relative;
+        }
+
+        /* 引号图标 */
+        .feedback-quote {
+            font-size: 32px;
+            color: var(--color-primary);
+            opacity: 0.2;
+            position: absolute;
+            top: 12px;
+            right: 20px;
+            font-family: Georgia, serif;
+        }
+
+        .feedback-text {
+            font-size: 14px;
+            color: var(--color-dark-gray);
+            line-height: 1.7;
+            margin-bottom: 14px;
+        }
+
+        .feedback-author {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+
+        /* 反馈人头像
+           【替换头像】：修改 <img> 的 src
+        */
+        .feedback-avatar {
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            object-fit: cover;
+        }
+
+        .feedback-name {
+            font-size: 14px;
+            font-weight: 600;
+            color: var(--color-dark-gray);
+        }
+
+        .feedback-label {
+            font-size: 12px;
+            color: var(--color-mid-gray);
+        }
+
+        /* ----------------------------------------------------------
+           底部核心成果数据
+           【修改数据】：修改 class="results-stats" 里的数字和文字
+        */
+        .results-stats {
+            display: flex;
+            justify-content: center;
+            gap: 48px;
+            margin-top: 48px;
+            flex-wrap: wrap;
+        }
+
+        .stat-item {
+            text-align: center;
+        }
+
+        .stat-number {
+            font-size: 36px;
+            font-weight: 800;
+            color: var(--color-primary);
+            font-family: var(--font-en);
+        }
+
+        .stat-number span {
+            font-size: 20px;
+            font-weight: 600;
+        }
+
+        .stat-label {
+            font-size: 14px;
+            color: var(--color-mid-gray);
+            margin-top: 4px;
+        }
+
+
+        /* ============================================================
+           📞 模块7：联系我
+           ============================================================
+           主色浅渐变背景，与其他板块形成视觉区分
+        */
+        .contact {
+            background: linear-gradient(135deg, rgba(22, 93, 255, 0.04) 0%, rgba(255, 125, 0, 0.04) 100%);
+        }
+
+        .contact-wrapper {
+            display: flex;
+            gap: 60px;
+            align-items: flex-start;
+        }
+
+        /* 左侧联系信息，占50% */
+        .contact-left {
+            flex: 5;
+            min-width: 0;
+        }
+
+        .contact-title {
+            font-size: 32px;
+            font-weight: 700;
+            color: var(--color-dark-gray);
+            margin-bottom: 8px;
+        }
+
+        .contact-title::after {
+            content: '';
+            display: block;
+            width: 48px;
+            height: 4px;
+            background: var(--color-primary);
+            border-radius: 2px;
+            margin-top: 8px;
+        }
+
+        .contact-lead {
+            font-size: 16px;
+            color: var(--color-mid-gray);
+            margin-top: 16px;
+            margin-bottom: 32px;
+            line-height: 1.6;
+        }
+
+        /* ----------------------------------------------------------
+           联系方式列表
+           【修改联系方式】：修改 class="contact-list" 里每个 <li> 的文字和链接
+        */
+        .contact-list li {
+            display: flex;
+            align-items: center;
+            gap: 16px;
+            margin-bottom: 20px;
+            font-size: 16px;
+            color: var(--color-dark-gray);
+        }
+
+        .contact-list li i {
+            width: 42px;
+            height: 42px;
+            border-radius: 10px;
+            background: var(--color-primary-light);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: var(--color-primary);
+            font-size: 18px;
+            flex-shrink: 0;
+        }
+
+        .contact-list li a {
+            color: var(--color-primary);
+            font-weight: 500;
+        }
+
+        .contact-list li a:hover {
+            text-decoration: underline;
+        }
+
+        /* 右侧微信二维码，占50% */
+        .contact-right {
+            flex: 5;
+            min-width: 0;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            text-align: center;
+        }
+
+        /* 微信二维码图片
+           【替换二维码】：修改 class="contact-qr" 的 <img> src
+           建议：220×220像素的正方形图片
+        */
+        .contact-qr {
+            width: 220px;
+            height: 220px;
+            border-radius: 12px;
+            border: 1px solid var(--color-border);
+            object-fit: cover;
+        }
+
+        .contact-qr-tip {
+            margin-top: 12px;
+            font-size: 14px;
+            color: var(--color-mid-gray);
+            line-height: 1.5;
+        }
+
+
+        /* ============================================================
+           🦶 模块8：全局页脚
+           ============================================================
+        */
+        .footer {
+            background: var(--color-dark-gray);
+            padding: 32px 0;
+            text-align: center;
+        }
+
+        /* 页脚文字
+           【修改页脚】：修改 class="footer-text" 里的姓名和年份
+        */
+        .footer-text {
+            font-size: 14px;
+            color: rgba(255, 255, 255, 0.6);
+            margin-bottom: 16px;
+        }
+
+        /* 页脚社交图标
+           【修改链接】：修改每个 <a> 的 href 属性
+        */
+        .footer-socials {
+            display: flex;
+            justify-content: center;
+            gap: 20px;
+        }
+
+        .footer-socials a {
+            width: 36px;
+            height: 36px;
+            border-radius: 50%;
+            background: rgba(255, 255, 255, 0.1);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: rgba(255, 255, 255, 0.6);
+            font-size: 16px;
+            transition: all var(--transition-speed);
+        }
+
+        .footer-socials a:hover {
+            background: var(--color-primary);
+            color: var(--color-white);
+        }
+
+
+        /* ============================================================
+           📱 响应式布局 - 平板端（屏幕宽度 <= 992px）
+           ============================================================
+        */
+        @media (max-width: 992px) {
+            /* Hero区改为上下堆叠 */
+            .hero .container {
+                flex-direction: column;
+                text-align: center;
+            }
+            .hero-content { order: 2; }       /* 文字放下面 */
+            .hero-image { order: 1; }         /* 照片放上面 */
+            .hero-tags { justify-content: center; }
+            .hero-buttons { justify-content: center; }
+            .hero-photo { max-width: 260px; }
+            .hero-name { font-size: 36px; }
+
+            /* 关于我改为上下堆叠 */
+            .about-wrapper {
+                flex-direction: column;
+                gap: 32px;
+            }
+            .about-left { text-align: center; }
+            .about-photo { margin: 24px auto 0; }
+
+            /* 能力矩阵改为2列 */
+            .skills-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+
+            /* 教学成果改为上下堆叠 */
+            .results-wrapper {
+                flex-direction: column;
+                gap: 32px;
+            }
+
+            /* 联系我改为上下堆叠 */
+            .contact-wrapper {
+                flex-direction: column;
+                gap: 40px;
+                align-items: center;
+                text-align: center;
+            }
+            .contact-list li { justify-content: center; }
+        }
+
+        /* ============================================================
+           📱 响应式布局 - 手机端（屏幕宽度 <= 768px）
+           ============================================================
+        */
+        @media (max-width: 768px) {
+            :root {
+                --section-gap: 56px;           /* 缩小板块间距 */
+                --nav-height: 60px;
+            }
+
+            .section-title { font-size: 26px; }
+
+            /* 显示汉堡按钮，导航菜单变全屏覆盖 */
+            .hamburger { display: flex; }
+
+            .nav-menu {
+                position: fixed;
+                inset: 0;
+                background: rgba(255, 255, 255, 0.98);
+                flex-direction: column;
+                justify-content: center;
+                align-items: center;
+                gap: 28px;
+                opacity: 0;
+                pointer-events: none;
+                transition: opacity var(--transition-speed);
+                backdrop-filter: blur(12px);
+            }
+
+            .nav-menu.open {
+                opacity: 1;
+                pointer-events: auto;
+            }
+
+            .nav-menu a { font-size: 20px; }
+
+            /* Hero手机端：不再占满全屏，避免内容过长无法滚动 */
+            .hero {
+                min-height: auto;
+                padding-top: calc(var(--nav-height) + 40px);
+                padding-bottom: 40px;
+            }
+            .hero-name { font-size: 30px; }
+            .hero-position { font-size: 17px; }
+            .hero-slogan { font-size: 16px; }
+            .hero-photo { max-width: 200px; }
+
+            /* 能力矩阵改为1列 */
+            .skills-grid {
+                grid-template-columns: 1fr;
+            }
+
+            /* 作品卡片改为1列 */
+            .works-grid {
+                grid-template-columns: 1fr;
+            }
+
+            /* 学员成果改为2列 */
+            .results-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+
+            .results-stats { gap: 24px; }
+            .stat-number { font-size: 28px; }
+
+            .contact-title { font-size: 26px; }
+        }
+
+        /* ============================================================
+           📱 响应式布局 - 小屏手机（屏幕宽度 <= 480px）
+           ============================================================
+        */
+        @media (max-width: 480px) {
+            .container { padding: 0 16px; }
+            .hero-name { font-size: 26px; }
+            .hero-buttons {
+                flex-direction: column;
+                align-items: stretch;
+            }
+            .btn-primary,
+            .btn-secondary { justify-content: center; }
+            .hero-tag {
+                font-size: 12px;
+                padding: 6px 10px;
+            }
+            .cert-item { width: 150px; height: 110px; }
+
+            /* 标签页按钮更紧凑 */
+            .works-tabs { gap: 8px; }
+            .works-tab { padding: 8px 14px; font-size: 13px; }
+
+            .results-stats { gap: 16px; }
+            .stat-number { font-size: 24px; }
+        }
+    </style>
+</head>
+
+<body>
+
+    <!-- ============================================================
+         🧭 模块1：全局导航栏
+         ============================================================
+         【修改Logo】：修改 class="nav-logo" 里的文字
+         【增删导航项】：在 class="nav-menu" 的 <ul> 中按格式增删 <li>
+    -->
+    <nav class="navbar" id="navbar">
+        <div class="container">
+            <!-- Logo —— 【修改姓名】：把"XXX"改成你的名字 -->
+            <a href="#home" class="nav-logo">
+                <span>XXX</span> | 少儿编程老师
+            </a>
+
+            <!-- 导航菜单 —— 【增删导航项】：按 <li><a href="#id">名称</a></li> 格式操作 -->
+            <ul class="nav-menu" id="navMenu">
+                <li><a href="#home">首页</a></li>
+                <li><a href="#about">关于我</a></li>
+                <li><a href="#skills">教学能力</a></li>
+                <li><a href="#works">课程&作品</a></li>
+                <li><a href="#results">教学成果</a></li>
+                <li><a href="#contact">联系我</a></li>
+            </ul>
+
+            <!-- 汉堡按钮（手机端自动显示） -->
+            <button class="hamburger" id="hamburger" aria-label="菜单">
+                <span></span>
+                <span></span>
+                <span></span>
+            </button>
+        </div>
+    </nav>
+
+
+    <!-- ============================================================
+         🏠 模块2：首屏Hero区
+         ============================================================
+         1秒抓住HR/校长注意力，突出少儿编程教学核心优势
+    -->
+    <section class="hero" id="home">
+        <div class="container">
+            <!-- ===== 左侧文字区 ===== -->
+            <div class="hero-content">
+                <!-- 【修改辅助定位文字】 -->
+                <p class="hero-subtitle">学前教育科班出身 | 3-16岁全体系少儿编程教学</p>
+
+                <!-- 【修改你的姓名】：把"你的姓名"替换成你的真实姓名 -->
+                <h1 class="hero-name">你的姓名</h1>
+
+                <!-- 【修改求职意向】 -->
+                <p class="hero-position">求职意向：少儿编程主讲老师 / 课程研发老师 / 信息学奥赛入门教练</p>
+
+                <!-- 【修改核心Slogan】 -->
+                <p class="hero-slogan">懂儿童心理，会编程教学，<br>用孩子听得懂的方式，培养真正的编程思维</p>
+
+                <!-- 4个核心优势标签 —— 【修改】：修改每个 hero-tag 里的文字 -->
+                <div class="hero-tags">
+                    <span class="hero-tag">
+                        <i class="fas fa-check-circle"></i> Scratch全体系教学 | 3-8岁低龄启蒙
+                    </span>
+                    <span class="hero-tag">
+                        <i class="fas fa-check-circle"></i> Python趣味进阶 | 8-12岁代码入门
+                    </span>
+                    <span class="hero-tag">
+                        <i class="fas fa-check-circle"></i> C++信奥启蒙 | 12-16岁竞赛入门
+                    </span>
+                    <span class="hero-tag">
+                        <i class="fas fa-check-circle"></i> 学前教育科班 | 懂儿童认知与课堂设计
+                    </span>
+                </div>
+
+                <!-- 行动按钮 -->
+                <div class="hero-buttons">
+                    <!-- 主按钮：跳转到课程&作品模块 -->
+                    <a href="#works" class="btn-primary">
+                        <i class="fas fa-chalkboard"></i> 查看课程&教学作品
+                    </a>
+                    <!-- 次按钮：下载PDF简历
+                         【修改下载链接】：把 href="#" 改为你的PDF简历下载链接
+                         例：href="https://xxx.com/my-resume.pdf"
+                    -->
+                    <a href="#" class="btn-secondary" target="_blank" rel="noopener noreferrer">
+                        <i class="fas fa-download"></i> 下载PDF简历
+                    </a>
+                </div>
+            </div>
+
+            <!-- ===== 右侧个人职业形象照 ===== -->
+            <div class="hero-image">
+                <!-- 【替换照片】：修改 src 为你的照片链接
+                     建议：穿简约正装、面带笑容的竖版照片，450×600像素
+                -->
+                <img class="hero-photo"
+                     src="https://picsum.photos/450/600?random=1"
+                     alt="个人职业形象照">
+            </div>
+        </div>
+    </section>
+
+
+    <!-- ============================================================
+         👤 模块3：关于我
+         ============================================================
+         把学前教育背景从"劣势"转化为核心竞争力
+    -->
+    <section class="section about" id="about">
+        <div class="container">
+            <div class="about-wrapper">
+                <!-- ===== 左侧：标题 + 照片 ===== -->
+                <div class="about-left">
+                    <h2 class="about-title">关于我</h2>
+                    <!-- 【替换照片】：修改 src -->
+                    <img class="about-photo"
+                         src="https://picsum.photos/280/370?random=2"
+                         alt="个人照片">
+                </div>
+
+                <!-- ===== 右侧：个人介绍 + 证书 ===== -->
+                <div class="about-right">
+                    <!-- 三段介绍 —— 【修改】：修改每个 <p> 里的文字 -->
+                    <div class="about-text">
+                        <!-- 第一段：教育背景核心背书 -->
+                        <p>
+                            我毕业于<strong>学前教育专业</strong>，系统学习了儿童心理学、教育心理学、3-12岁儿童认知发展规律、课程设计与课堂管控等核心课程。扎实的教育学功底让我真正懂孩子——了解不同年龄段儿童的注意力特点、学习偏好和认知节奏，能精准把控少儿编程课堂的教学节奏与互动设计。
+                        </p>
+                        <!-- 第二段：少儿编程核心能力 -->
+                        <p>
+                            在编程教学方面，我熟练掌握<strong>Scratch图形化编程、Python少儿启蒙、C++信息学奥赛入门</strong>全体系少儿编程教学内容，可独立完成从低龄图形化启蒙（3-8岁）到代码进阶（8-12岁）、信奥入门（12-16岁）的全流程课程研发与课堂教学，具备完整的教学交付能力。
+                        </p>
+                        <!-- 第三段：教学理念与求职初心 -->
+                        <p>
+                            我拒绝填鸭式的代码灌输，专注用<strong>趣味案例、游戏化教学、场景化项目</strong>培养孩子的逻辑思维和解决问题的能力。我希望用自己的专业教育背景和扎实的编程教学能力，给每一个孩子更科学、更有趣、更易懂的编程启蒙教育。
+                        </p>
+                    </div>
+
+                    <!-- 证书展示区 -->
+                    <div class="cert-section">
+                        <p class="cert-label">
+                            <i class="fas fa-award"></i> 资质证书
+                        </p>
+                        <!-- 证书列表（横向滚动）
+                             【替换证书】：修改每个 <img> 的 src 和 alt
+                             点击可放大查看
+                        -->
+                        <div class="cert-list">
+                            <!-- 证书1 —— 【修改】 -->
+                            <div class="cert-item" onclick="openLightbox(this)">
+                                <img src="https://picsum.photos/180/130?random=10" alt="教师资格证">
+                            </div>
+                            <!-- 证书2 —— 【修改】 -->
+                            <div class="cert-item" onclick="openLightbox(this)">
+                                <img src="https://picsum.photos/180/130?random=11" alt="普通话等级证书">
+                            </div>
+                            <!-- 证书3 —— 【修改】 -->
+                            <div class="cert-item" onclick="openLightbox(this)">
+                                <img src="https://picsum.photos/180/130?random=12" alt="Scratch教学认证">
+                            </div>
+                            <!-- 证书4 —— 【修改】 -->
+                            <div class="cert-item" onclick="openLightbox(this)">
+                                <img src="https://picsum.photos/180/130?random=13" alt="Python等级考试指导师">
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 证书放大查看遮罩层（点击任意位置关闭） -->
+    <div class="lightbox" id="lightbox" onclick="closeLightbox()">
+        <img id="lightboxImg" src="" alt="证书大图">
+    </div>
+
+
+    <!-- ============================================================
+         💪 模块4：核心教学能力矩阵
+         ============================================================
+         8个能力卡片，3列布局，Scratch/Python/C++放最前面
+    -->
+    <section class="section skills" id="skills">
+        <div class="container">
+            <h2 class="section-title">核心教学能力</h2>
+            <p class="section-subtitle">学前教育专业 × 少儿编程全体系，打造"懂孩子、会教学"的复合型编程老师</p>
+
+            <div class="skills-grid">
+                <!-- 能力1（核心）—— 【修改】：修改图标class、标题、描述 -->
+                <div class="skill-card">
+                    <div class="skill-card-icon">
+                        <i class="fas fa-puzzle-piece"></i>
+                    </div>
+                    <div>
+                        <div class="skill-card-title">Scratch全体系课程研发与教学</div>
+                        <div class="skill-card-desc">独立研发3-10岁Scratch入门/进阶/竞赛全体系课程，配套完整教案、课件与互动设计</div>
+                    </div>
+                </div>
+
+                <!-- 能力2（核心）—— 【修改】 -->
+                <div class="skill-card">
+                    <div class="skill-card-icon">
+                        <i class="fab fa-python"></i>
+                    </div>
+                    <div>
+                        <div class="skill-card-title">Python少儿趣味启蒙与进阶教学</div>
+                        <div class="skill-card-desc">用口算生成器、猜谜游戏、海龟绘图等趣味案例教8-14岁学员掌握Python基础与进阶</div>
+                    </div>
+                </div>
+
+                <!-- 能力3（核心）—— 【修改】 -->
+                <div class="skill-card">
+                    <div class="skill-card-icon">
+                        <i class="fas fa-trophy"></i>
+                    </div>
+                    <div>
+                        <div class="skill-card-title">C++信息学奥赛入门教学</div>
+                        <div class="skill-card-desc">面向12-16岁学员，讲清C++基础语法与入门算法，适配CSP-J竞赛考点，辅导信奥入门</div>
+                    </div>
+                </div>
+
+                <!-- 能力4 —— 【修改】 -->
+                <div class="skill-card">
+                    <div class="skill-card-icon">
+                        <i class="fas fa-users"></i>
+                    </div>
+                    <div>
+                        <div class="skill-card-title">3-16岁儿童课堂管控与互动设计</div>
+                        <div class="skill-card-desc">精通不同年龄段的课堂管理策略，灵活运用游戏化互动保持学生参与度和注意力</div>
+                    </div>
+                </div>
+
+                <!-- 能力5 —— 【修改】 -->
+                <div class="skill-card">
+                    <div class="skill-card-icon">
+                        <i class="fas fa-brain"></i>
+                    </div>
+                    <div>
+                        <div class="skill-card-title">儿童编程思维启蒙与逻辑培养</div>
+                        <div class="skill-card-desc">基于儿童认知规律设计阶梯式编程思维训练，培养孩子分解问题、逻辑推理的能力</div>
+                    </div>
+                </div>
+
+                <!-- 能力6 —— 【修改】 -->
+                <div class="skill-card">
+                    <div class="skill-card-icon">
+                        <i class="fas fa-medal"></i>
+                    </div>
+                    <div>
+                        <div class="skill-card-title">少儿编程等级考试/竞赛指导</div>
+                        <div class="skill-card-desc">熟悉电子学会等级考试、蓝桥杯、CSP-J等主流赛事考点，提供系统备赛指导方案</div>
+                    </div>
+                </div>
+
+                <!-- 能力7 —— 【修改】 -->
+                <div class="skill-card">
+                    <div class="skill-card-icon">
+                        <i class="fas fa-comments"></i>
+                    </div>
+                    <div>
+                        <div class="skill-card-title">家校沟通与学情反馈跟踪</div>
+                        <div class="skill-card-desc">善于与家长沟通学习情况，定期输出学情报告，建立信任关系，提升续课率</div>
+                    </div>
+                </div>
+
+                <!-- 能力8（加分项）—— 【修改】 -->
+                <div class="skill-card">
+                    <div class="skill-card-icon accent">
+                        <i class="fas fa-code"></i>
+                    </div>
+                    <div>
+                        <div class="skill-card-title">
+                            教学工具开发与课堂内容创新
+                            <span class="skill-badge">加分项</span>
+                        </div>
+                        <div class="skill-card-desc">具备Web前端开发能力，能自主开发课堂积分系统、在线代码演示等教学辅助工具</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+
+    <!-- ============================================================
+         🎨 模块5：课程体系&教学作品
+         ============================================================
+         4个标签页：Scratch / Python / C++ / 教学工具
+         80%聚焦Scratch/Python/C++，Web前端仅作为加分项
+    -->
+    <section class="section works" id="works">
+        <div class="container">
+            <h2 class="section-title">课程体系&教学作品</h2>
+            <p class="section-subtitle">Scratch · Python · C++ 全体系课程研发与教学交付能力实证</p>
+
+            <!-- 4个标签切换按钮 —— 点击切换对应内容面板 -->
+            <div class="works-tabs">
+                <button class="works-tab active" data-tab="scratch">
+                    <i class="fas fa-puzzle-piece"></i> Scratch课程
+                </button>
+                <button class="works-tab" data-tab="python">
+                    <i class="fab fa-python"></i> Python课程
+                </button>
+                <button class="works-tab" data-tab="cpp">
+                    <i class="fas fa-trophy"></i> C++信奥课程
+                </button>
+                <button class="works-tab" data-tab="tools">
+                    <i class="fas fa-tools"></i> 教学辅助工具
+                </button>
+            </div>
+
+            <!-- ========== 标签1：Scratch图形化编程课程 ========== -->
+            <div class="works-panel active" id="panel-scratch">
+                <div class="works-grid">
+                    <!-- Scratch课程1 —— 【修改】：封面src、标题、年龄、描述、链接href -->
+                    <div class="work-card">
+                        <img class="work-card-cover"
+                             src="https://picsum.photos/600/400?random=20"
+                             alt="Scratch零基础启蒙课封面">
+                        <div class="work-card-body">
+                            <h3 class="work-card-title">Scratch零基础启蒙课</h3>
+                            <span class="work-card-age">适合 3-6岁</span>
+                            <p class="work-card-desc">8节体系课，配套完整教案、课件、课堂互动游戏，通过动画与小游戏案例引导幼儿理解顺序、循环等编程基础概念。</p>
+                            <!-- 【修改链接】：href改为课程/教案详情链接 -->
+                            <a href="#" class="work-card-link" target="_blank" rel="noopener noreferrer">
+                                查看教案详情 <i class="fas fa-arrow-right"></i>
+                            </a>
+                        </div>
+                    </div>
+
+                    <!-- Scratch课程2 —— 【修改】 -->
+                    <div class="work-card">
+                        <img class="work-card-cover"
+                             src="https://picsum.photos/600/400?random=21"
+                             alt="Scratch进阶创作课封面">
+                        <div class="work-card-body">
+                            <h3 class="work-card-title">Scratch进阶创作课</h3>
+                            <span class="work-card-age">适合 6-8岁</span>
+                            <p class="work-card-desc">10节体系课，涵盖故事创作、游戏开发、科学模拟三大主题，配套学员作品案例，培养孩子创意表达能力。</p>
+                            <a href="#" class="work-card-link" target="_blank" rel="noopener noreferrer">
+                                查看教案详情 <i class="fas fa-arrow-right"></i>
+                            </a>
+                        </div>
+                    </div>
+
+                    <!-- Scratch课程3 —— 【修改】 -->
+                    <div class="work-card">
+                        <img class="work-card-cover"
+                             src="https://picsum.photos/600/400?random=22"
+                             alt="Scratch竞赛冲刺课封面">
+                        <div class="work-card-body">
+                            <h3 class="work-card-title">Scratch竞赛冲刺课</h3>
+                            <span class="work-card-age">适合 8-10岁</span>
+                            <p class="work-card-desc">蓝桥杯/全国青少年创意编程大赛专项辅导，配套历年真题解析、备赛训练方案，助力学员冲刺获奖。</p>
+                            <a href="#" class="work-card-link" target="_blank" rel="noopener noreferrer">
+                                查看教案详情 <i class="fas fa-arrow-right"></i>
+                            </a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- ========== 标签2：Python少儿编程课程 ========== -->
+            <div class="works-panel" id="panel-python">
+                <div class="works-grid">
+                    <!-- Python课程1 —— 【修改】 -->
+                    <div class="work-card">
+                        <img class="work-card-cover"
+                             src="https://picsum.photos/600/400?random=23"
+                             alt="Python趣味启蒙课封面">
+                        <div class="work-card-body">
+                            <h3 class="work-card-title">Python趣味启蒙课</h3>
+                            <span class="work-card-age">适合 8-10岁</span>
+                            <p class="work-card-desc">6节体系课，用口算生成器、故事编辑器、猜谜小游戏等趣味案例，帮助孩子零基础入门Python代码编程。</p>
+                            <a href="#" class="work-card-link" target="_blank" rel="noopener noreferrer">
+                                查看教案详情 <i class="fas fa-arrow-right"></i>
+                            </a>
+                        </div>
+                    </div>
+
+                    <!-- Python课程2 —— 【修改】 -->
+                    <div class="work-card">
+                        <img class="work-card-cover"
+                             src="https://picsum.photos/600/400?random=24"
+                             alt="Python进阶应用课封面">
+                        <div class="work-card-body">
+                            <h3 class="work-card-title">Python进阶应用课</h3>
+                            <span class="work-card-age">适合 10-12岁</span>
+                            <p class="work-card-desc">8节体系课，涵盖海龟绘图、数据分析入门、简单爬虫等进阶内容，配套完整教案与实操案例。</p>
+                            <a href="#" class="work-card-link" target="_blank" rel="noopener noreferrer">
+                                查看教案详情 <i class="fas fa-arrow-right"></i>
+                            </a>
+                        </div>
+                    </div>
+
+                    <!-- Python课程3 —— 【修改】 -->
+                    <div class="work-card">
+                        <img class="work-card-cover"
+                             src="https://picsum.photos/600/400?random=25"
+                             alt="Python等级考试冲刺课封面">
+                        <div class="work-card-body">
+                            <h3 class="work-card-title">Python等级考试冲刺课</h3>
+                            <span class="work-card-age">适合 10-14岁</span>
+                            <p class="work-card-desc">电子学会Python编程等级考试1-4级专项辅导，配套真题库、考点解析、模考训练，高效备考。</p>
+                            <a href="#" class="work-card-link" target="_blank" rel="noopener noreferrer">
+                                查看教案详情 <i class="fas fa-arrow-right"></i>
+                            </a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- ========== 标签3：C++信息学奥赛入门课程 ========== -->
+            <div class="works-panel" id="panel-cpp">
+                <div class="works-grid">
+                    <!-- C++课程1 —— 【修改】 -->
+                    <div class="work-card">
+                        <img class="work-card-cover"
+                             src="https://picsum.photos/600/400?random=26"
+                             alt="C++零基础启蒙课封面">
+                        <div class="work-card-body">
+                            <h3 class="work-card-title">C++零基础启蒙课</h3>
+                            <span class="work-card-age">适合 12-14岁</span>
+                            <p class="work-card-desc">8节体系课，用趣味案例讲清C++基础语法、变量、循环、判断，帮孩子完成从图形化到代码的平稳过渡。</p>
+                            <a href="#" class="work-card-link" target="_blank" rel="noopener noreferrer">
+                                查看教案详情 <i class="fas fa-arrow-right"></i>
+                            </a>
+                        </div>
+                    </div>
+
+                    <!-- C++课程2 —— 【修改】 -->
+                    <div class="work-card">
+                        <img class="work-card-cover"
+                             src="https://picsum.photos/600/400?random=27"
+                             alt="信奥入门算法课封面">
+                        <div class="work-card-body">
+                            <h3 class="work-card-title">信奥入门算法课</h3>
+                            <span class="work-card-age">适合 14-16岁</span>
+                            <p class="work-card-desc">10节体系课，涵盖顺序、分支、循环结构与基础数组，适配CSP-J入门级竞赛考点，系统备赛方案。</p>
+                            <a href="#" class="work-card-link" target="_blank" rel="noopener noreferrer">
+                                查看教案详情 <i class="fas fa-arrow-right"></i>
+                            </a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- ========== 标签4：教学辅助工具（Web前端加分项） ========== -->
+            <div class="works-panel" id="panel-tools">
+                <div class="works-grid">
+                    <!-- 工具1 —— 【修改】 -->
+                    <div class="work-card">
+                        <img class="work-card-cover"
+                             src="https://picsum.photos/600/400?random=28"
+                             alt="课堂积分管理系统封面">
+                        <div class="work-card-body">
+                            <h3 class="work-card-title">Scratch课堂积分管理系统</h3>
+                            <span class="work-card-age">教学辅助工具</span>
+                            <p class="work-card-desc">自主开发的Web端课堂管理工具，适配少儿编程课堂场景，支持加减分、排行榜、学情报告生成。</p>
+                            <a href="#" class="work-card-link" target="_blank" rel="noopener noreferrer">
+                                查看详情 <i class="fas fa-arrow-right"></i>
+                            </a>
+                        </div>
+                    </div>
+
+                    <!-- 工具2 —— 【修改】 -->
+                    <div class="work-card">
+                        <img class="work-card-cover"
+                             src="https://picsum.photos/600/400?random=29"
+                             alt="Python在线演示工具封面">
+                        <div class="work-card-body">
+                            <h3 class="work-card-title">Python少儿编程案例在线演示工具</h3>
+                            <span class="work-card-age">教学辅助工具</span>
+                            <p class="work-card-desc">自主开发的在线代码演示平台，孩子可直接在浏览器运行Python代码、查看运行效果，降低环境搭建门槛。</p>
+                            <a href="#" class="work-card-link" target="_blank" rel="noopener noreferrer">
+                                查看详情 <i class="fas fa-arrow-right"></i>
+                            </a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+
+    <!-- ============================================================
+         🏆 模块6：教学成果&学员反馈
+         ============================================================
+         用真实成果和反馈打消机构顾虑
+    -->
+    <section class="section results" id="results">
+        <div class="container">
+            <h2 class="section-title">教学成果&学员反馈</h2>
+            <p class="section-subtitle">真实教学成果与家长反馈，证明"我真的能教好"</p>
+
+            <div class="results-wrapper">
+                <!-- ===== 左侧：学员成果展示 ===== -->
+                <div class="results-left">
+                    <h3><i class="fas fa-images"></i> 学员成果展示</h3>
+                    <!-- 6个成果图片位置
+                         【替换图片】：修改每个 <img> 的 src
+                         可以放：学员Scratch作品截图、Python程序效果、竞赛获奖证书等
+                         点击可放大查看
+                    -->
+                    <div class="results-grid">
+                        <!-- 成果1 —— 【修改】 -->
+                        <div class="result-item" onclick="openLightbox(this)">
+                            <img src="https://picsum.photos/300/225?random=40" alt="学员Scratch作品">
+                        </div>
+                        <!-- 成果2 —— 【修改】 -->
+                        <div class="result-item" onclick="openLightbox(this)">
+                            <img src="https://picsum.photos/300/225?random=41" alt="学员Python程序">
+                        </div>
+                        <!-- 成果3 —— 【修改】 -->
+                        <div class="result-item" onclick="openLightbox(this)">
+                            <img src="https://picsum.photos/300/225?random=42" alt="竞赛获奖证书">
+                        </div>
+                        <!-- 成果4 —— 【修改】 -->
+                        <div class="result-item" onclick="openLightbox(this)">
+                            <img src="https://picsum.photos/300/225?random=43" alt="课堂教学场景">
+                        </div>
+                        <!-- 成果5 —— 【修改】 -->
+                        <div class="result-item" onclick="openLightbox(this)">
+                            <img src="https://picsum.photos/300/225?random=44" alt="学员作品展示">
+                        </div>
+                        <!-- 成果6 —— 【修改】 -->
+                        <div class="result-item" onclick="openLightbox(this)">
+                            <img src="https://picsum.photos/300/225?random=45" alt="等级考试通过">
+                        </div>
+                    </div>
+                </div>
+
+                <!-- ===== 右侧：家长/学员反馈 ===== -->
+                <div class="results-right">
+                    <h3><i class="fas fa-comment-dots"></i> 家长/学员反馈</h3>
+
+                    <!-- 反馈1 —— 【修改】：头像src、内容、署名 -->
+                    <div class="feedback-card">
+                        <div class="feedback-quote">"</div>
+                        <p class="feedback-text">孩子以前上编程课总坐不住，换了这位老师之后，每次上课都特别积极，回家还主动打开Scratch做小游戏，变化太大了！</p>
+                        <div class="feedback-author">
+                            <!-- 【替换头像】：修改 src -->
+                            <img class="feedback-avatar" src="https://picsum.photos/40/40?random=50" alt="家长头像">
+                            <div>
+                                <div class="feedback-name">小明妈妈</div>
+                                <div class="feedback-label">孩子6岁 · Scratch启蒙班</div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- 反馈2 —— 【修改】 -->
+                    <div class="feedback-card">
+                        <div class="feedback-quote">"</div>
+                        <p class="feedback-text">老师讲Python讲得特别有趣，用猜数字游戏教我学循环，一下就懂了。现在我已经能自己写小程序了，同学都很羡慕！</p>
+                        <div class="feedback-author">
+                            <img class="feedback-avatar" src="https://picsum.photos/40/40?random=51" alt="学员头像">
+                            <div>
+                                <div class="feedback-name">小雨同学</div>
+                                <div class="feedback-label">11岁 · Python进阶班</div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- 反馈3 —— 【修改】 -->
+                    <div class="feedback-card">
+                        <div class="feedback-quote">"</div>
+                        <p class="feedback-text">孩子在老师辅导下拿了蓝桥杯省赛二等奖，非常感谢！老师不仅编程教得好，而且特别有耐心，孩子很喜欢。</p>
+                        <div class="feedback-author">
+                            <img class="feedback-avatar" src="https://picsum.photos/40/40?random=52" alt="家长头像">
+                            <div>
+                                <div class="feedback-name">小杰爸爸</div>
+                                <div class="feedback-label">孩子9岁 · Scratch竞赛班</div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- 底部核心成果数据 —— 【修改】：修改数字和文字 -->
+            <div class="results-stats">
+                <div class="stat-item">
+                    <div class="stat-number font-en">1000<span>+</span></div>
+                    <div class="stat-label">累计授课时长（小时）</div>
+                </div>
+                <div class="stat-item">
+                    <div class="stat-number font-en">200<span>+</span></div>
+                    <div class="stat-label">辅导学员（人）</div>
+                </div>
+                <div class="stat-item">
+                    <div class="stat-number font-en">30<span>+</span></div>
+                    <div class="stat-label">学员竞赛获奖（人次）</div>
+                </div>
+                <div class="stat-item">
+                    <div class="stat-number font-en">95<span>%</span></div>
+                    <div class="stat-label">家长满意度</div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+
+    <!-- ============================================================
+         📞 模块7：联系我
+         ============================================================
+         闭环求职入口，让HR/校长快速联系你
+    -->
+    <section class="section contact" id="contact">
+        <div class="container">
+            <div class="contact-wrapper">
+                <!-- ===== 左侧：联系信息 ===== -->
+                <div class="contact-left">
+                    <h2 class="contact-title">联系我</h2>
+                    <p class="contact-lead">如果您正在寻找一位"懂孩子、会教学"的少儿编程老师，欢迎随时联系我，期待合作！</p>
+
+                    <!-- 联系方式列表 —— 【修改】：修改每项的文字和链接 -->
+                    <ul class="contact-list">
+                        <!-- 电话 —— 【修改手机号】 -->
+                        <li>
+                            <i class="fas fa-phone"></i>
+                            <span>188-xxxx-xxxx</span>
+                        </li>
+                        <!-- 邮箱 —— 【修改邮箱】 -->
+                        <li>
+                            <i class="fas fa-envelope"></i>
+                            <a href="mailto:your-email@example.com">your-email@example.com</a>
+                        </li>
+                        <!-- 微信 —— 【修改微信号】 -->
+                        <li>
+                            <i class="fab fa-weixin"></i>
+                            <span>微信号：your-wechat-id</span>
+                        </li>
+                        <!-- 求职平台 —— 【修改链接和平台名】 -->
+                        <li>
+                            <i class="fas fa-briefcase"></i>
+                            <a href="#" target="_blank" rel="noopener noreferrer">BOSS直聘 / 智联招聘主页</a>
+                        </li>
+                    </ul>
+                </div>
+
+                <!-- ===== 右侧：微信二维码 ===== -->
+                <div class="contact-right">
+                    <!-- 【替换二维码】：修改 src 为你的微信二维码图片
+                         建议：220×220正方形图片
+                    -->
+                    <img class="contact-qr"
+                         src="https://picsum.photos/220/220?random=60"
+                         alt="微信二维码">
+                    <p class="contact-qr-tip">📱 扫码添加我的微信<br>可预约免费试讲课</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+
+    <!-- ============================================================
+         🦶 模块8：全局页脚
+         ============================================================
+    -->
+    <footer class="footer">
+        <div class="container">
+            <!-- 【修改页脚】：把"你的姓名"改成你的名字，年份也可以修改 -->
+            <p class="footer-text">
+                本站由本人纯原生 HTML + CSS + JavaScript 开发 | &copy; 2024 你的姓名
+            </p>
+            <!-- 社交图标 —— 【修改链接】：修改每个 <a> 的 href -->
+            <div class="footer-socials">
+                <!-- 微信（跳转到联系模块） -->
+                <a href="#contact" aria-label="微信">
+                    <i class="fab fa-weixin"></i>
+                </a>
+                <!-- 邮箱 —— 【修改】 -->
+                <a href="mailto:your-email@example.com" aria-label="邮箱">
+                    <i class="fas fa-envelope"></i>
+                </a>
+                <!-- 求职平台 —— 【修改链接】 -->
+                <a href="#" target="_blank" rel="noopener noreferrer" aria-label="求职平台">
+                    <i class="fas fa-briefcase"></i>
+                </a>
+            </div>
+        </div>
+    </footer>
+
+
+    <!-- ============================================================
+         ⚙️ JavaScript 脚本区域
+         ============================================================
+         所有交互逻辑都在这里，每段都有详细中文注释
+    -->
+    <script>
+        /* ============================================================
+           1. 导航栏滚动效果
+           ============================================================
+           页面向下滚动超过50px时，自动给导航栏添加白色背景和阴影
+           滚回顶部时自动恢复透明
+        */
+        (function () {
+            var navbar = document.getElementById('navbar');
+
+            function handleScroll() {
+                if (window.scrollY > 50) {
+                    navbar.classList.add('scrolled');
+                } else {
+                    navbar.classList.remove('scrolled');
+                }
+            }
+
+            window.addEventListener('scroll', handleScroll);
+            // 页面加载时也执行一次（处理刷新时已滚动的情况）
+            handleScroll();
+        })();
+
+
+        /* ============================================================
+           2. 移动端汉堡菜单展开/收起
+           ============================================================
+           点击汉堡按钮 → 展开全屏导航菜单
+           再次点击 或 点击菜单中的链接 → 关闭菜单
+        */
+        (function () {
+            var hamburger = document.getElementById('hamburger');
+            var navMenu = document.getElementById('navMenu');
+
+            hamburger.addEventListener('click', function () {
+                hamburger.classList.toggle('active');
+                navMenu.classList.toggle('open');
+            });
+
+            // 点击导航链接后自动关闭菜单
+            var navLinks = navMenu.querySelectorAll('a');
+            for (var i = 0; i < navLinks.length; i++) {
+                navLinks[i].addEventListener('click', function () {
+                    hamburger.classList.remove('active');
+                    navMenu.classList.remove('open');
+                });
+            }
+        })();
+
+
+        /* ============================================================
+           3. 课程标签页切换
+           ============================================================
+           点击标签按钮 → 显示对应内容面板，隐藏其他面板
+        */
+        (function () {
+            var tabs = document.querySelectorAll('.works-tab');
+            var panels = document.querySelectorAll('.works-panel');
+
+            for (var i = 0; i < tabs.length; i++) {
+                tabs[i].addEventListener('click', function () {
+                    var targetTab = this.getAttribute('data-tab');
+
+                    // 移除所有标签的active状态
+                    for (var j = 0; j < tabs.length; j++) {
+                        tabs[j].classList.remove('active');
+                    }
+                    this.classList.add('active');
+
+                    // 隐藏所有面板，显示目标面板
+                    for (var k = 0; k < panels.length; k++) {
+                        panels[k].classList.remove('active');
+                    }
+                    var targetPanel = document.getElementById('panel-' + targetTab);
+                    if (targetPanel) {
+                        targetPanel.classList.add('active');
+                    }
+                });
+            }
+        })();
+
+
+        /* ============================================================
+           4. 图片放大查看（Lightbox）
+           ============================================================
+           点击证书/成果缩略图 → 弹出放大查看
+           点击遮罩层 或 按 ESC 键 → 关闭
+        */
+        function openLightbox(item) {
+            var img = item.querySelector('img');
+            if (img) {
+                var lightbox = document.getElementById('lightbox');
+                var lightboxImg = document.getElementById('lightboxImg');
+                lightboxImg.src = img.src;
+                lightboxImg.alt = img.alt;
+                lightbox.classList.add('active');
+            }
+        }
+
+        function closeLightbox() {
+            document.getElementById('lightbox').classList.remove('active');
+        }
+
+        document.addEventListener('keydown', function (e) {
+            if (e.key === 'Escape') {
+                closeLightbox();
+            }
+        });
+
+
+        /* ============================================================
+           5. 导航链接自动高亮
+           ============================================================
+           滚动页面时，自动高亮当前可视区域对应的导航链接
+        */
+        (function () {
+            var navLinks = document.querySelectorAll('.nav-menu a');
+            var sections = document.querySelectorAll('section[id]');
+
+            function highlightNav() {
+                var scrollPos = window.scrollY + 100;
+
+                for (var i = 0; i < sections.length; i++) {
+                    var section = sections[i];
+                    var top = section.offsetTop;
+                    var height = section.offsetHeight;
+                    var id = section.getAttribute('id');
+
+                    if (scrollPos >= top && scrollPos < top + height) {
+                        for (var j = 0; j < navLinks.length; j++) {
+                            navLinks[j].classList.remove('active');
+                            if (navLinks[j].getAttribute('href') === '#' + id) {
+                                navLinks[j].classList.add('active');
+                            }
+                        }
+                    }
+                }
+            }
+
+            window.addEventListener('scroll', highlightNav);
+            highlightNav();
+        })();
+    </script>
+</body>
+</html>
